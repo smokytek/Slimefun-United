@@ -1,7 +1,6 @@
 package io.github.thebusybiscuit.slimefun4.implementation;
 
 import io.github.bakedlibs.dough.common.ChatColors;
-import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import java.io.BufferedReader;
 import java.io.File;
@@ -22,8 +21,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 /** Applica a tutti gli oggetti Slimefun i file YAML italiani modificabili. */
 final class ItalianItemTranslations {
-
-    private static final Field ITEM_STACK_TEMPLATE = itemStackTemplateField();
 
     private static final String[] FILES = {
         "armor.yml",
@@ -76,18 +73,6 @@ final class ItalianItemTranslations {
         plugin.getLogger().info("Traduzione preventiva applicata a " + applied + " modelli Slimefun.");
     }
 
-    static void apply(Slimefun plugin) {
-        Map<String, Translation> translations = new HashMap<>();
-        for (String file : FILES) load(plugin, file, translations);
-
-        int applied = 0;
-        for (Map.Entry<String, Translation> entry : translations.entrySet()) {
-            SlimefunItem sfItem = SlimefunItem.getById(entry.getKey());
-            if (sfItem != null && translate(sfItem, entry.getValue())) applied++;
-        }
-        plugin.getLogger().info("Traduzione italiana configurabile: " + applied + " oggetti Slimefun tradotti.");
-    }
-
     private static void load(Slimefun plugin, String file, Map<String, Translation> translations) {
         String resourcePath = "translations/it/slimefun/" + file;
         File externalFile = new File(plugin.getDataFolder(), resourcePath);
@@ -123,17 +108,6 @@ final class ItalianItemTranslations {
         return value;
     }
 
-    private static boolean translate(SlimefunItem slimefunItem, Translation translation) {
-        if (translation.name == null) return false;
-        ItemStack item;
-        try {
-            item = (ItemStack) ITEM_STACK_TEMPLATE.get(slimefunItem);
-        } catch (IllegalAccessException ex) {
-            return false;
-        }
-        return translateItemStack(item, translation);
-    }
-
     private static boolean translateItemStack(ItemStack item, Translation translation) {
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return false;
@@ -145,16 +119,6 @@ final class ItalianItemTranslations {
         }
         item.setItemMeta(meta);
         return true;
-    }
-
-    private static Field itemStackTemplateField() {
-        try {
-            Field field = SlimefunItem.class.getDeclaredField("itemStackTemplate");
-            field.setAccessible(true);
-            return field;
-        } catch (ReflectiveOperationException ex) {
-            throw new ExceptionInInitializerError(ex);
-        }
     }
 
     private static final class Translation {
