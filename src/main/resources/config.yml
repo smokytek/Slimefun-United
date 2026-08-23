@@ -24,7 +24,7 @@ options:
   # Use legacy ore grinder mechanism
   legacy-ore-grinder: true
   # Slimefun text language (excluding items)
-  language: en
+  language: it
   # Enable multi-language support
   enable-translations: true
   # Log warnings for duplicate block entries

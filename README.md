@@ -1,4 +1,15 @@
-# Slimefun United
+# Slimefun United Italiano
+
+Fork con l'italiano impostato come lingua predefinita. La localizzazione è
+incorporata nel plugin originale e non richiede SlimefunTranslation o altri
+plugin esterni. Il selettore multilingua integrato resta disponibile.
+
+Progetto originale: https://github.com/Slimefun-United/Slimefun-United
+
+Modifica italiana preparata il 23 agosto 2026 e distribuita secondo la GNU GPL
+v3.0 del progetto originale.
+
+## Informazioni originali
 
 <hr />
 <p align="center">

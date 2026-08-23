@@ -5,7 +5,7 @@ version: ${project.version}
 # Project metadata
 author: The Slimefun Community
 website: https://github.com/Slimefun-United
-description: Slimefun basically turns your entire server into a FTB modpack without installing a single mod
+description: Fork italiana autonoma di Slimefun United
 
 # Technical settings
 main: io.github.thebusybiscuit.slimefun4.implementation.Slimefun
@@ -33,8 +33,8 @@ commands:
       - sf
       - sfu
       - slimefununited
-    description: Slimefun base command
-    usage: The Slimefun version you have installed does not seem to be compatible with your server setup. Check your console for more detailed info.
+    description: Comando principale di Slimefun
+    usage: La versione di Slimefun installata non sembra compatibile con il server. Controlla la console per maggiori dettagli.
 
 # Default permissions
 permissions:
