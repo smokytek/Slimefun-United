@@ -2,6 +2,7 @@ package io.github.thebusybiscuit.slimefun4.implementation;
 
 import io.github.bakedlibs.dough.common.ChatColors;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
+import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -9,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -50,6 +52,29 @@ final class ItalianItemTranslations {
     };
 
     private ItalianItemTranslations() {}
+
+    static void applyTemplates(Slimefun plugin) {
+        Map<String, Translation> translations = new HashMap<>();
+        for (String file : FILES) load(plugin, file, translations);
+
+        int applied = 0;
+        for (Field field : SlimefunItems.class.getFields()) {
+            if (!Modifier.isStatic(field.getModifiers())
+                    || !SlimefunItemStack.class.isAssignableFrom(field.getType())) {
+                continue;
+            }
+
+            try {
+                SlimefunItemStack item = (SlimefunItemStack) field.get(null);
+                Translation translation = item == null ? null : translations.get(item.getItemId());
+                if (translation != null && translateItemStack(item, translation)) applied++;
+            } catch (IllegalAccessException ex) {
+                plugin.getLogger().log(Level.WARNING, "Impossibile tradurre il modello " + field.getName(), ex);
+            }
+        }
+
+        plugin.getLogger().info("Traduzione preventiva applicata a " + applied + " modelli Slimefun.");
+    }
 
     static void apply(Slimefun plugin) {
         Map<String, Translation> translations = new HashMap<>();
@@ -106,6 +131,10 @@ final class ItalianItemTranslations {
         } catch (IllegalAccessException ex) {
             return false;
         }
+        return translateItemStack(item, translation);
+    }
+
+    private static boolean translateItemStack(ItemStack item, Translation translation) {
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return false;
         meta.setDisplayName(ChatColors.color(translation.name));

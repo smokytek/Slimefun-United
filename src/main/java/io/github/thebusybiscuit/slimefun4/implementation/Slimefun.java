@@ -790,6 +790,7 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
      */
     private void loadItems() {
         try {
+            ItalianItemTranslations.applyTemplates(this);
             SlimefunItemSetup.setup(this);
             ItalianItemTranslations.apply(this);
         } catch (Exception | LinkageError x) {
