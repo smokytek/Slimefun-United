@@ -1,0 +1,13 @@
+name: Guide di Slimefun
+guides:
+  SURVIVAL_MODE:
+    name: "&aGuida di Slimefun &7(GUI Forziere)"
+    lore:
+    - "&eTasto Destro &8⇨ &7Sfoglia Oggetti"
+    - "&eShift + Tasto Destro &8→ &7Apri Impostazioni / Crediti"
+  CHEAT_MODE:
+    name: "&cGuida di Slimefun &4(Elenco Comandi)"
+    lore:
+    - "&4&lApribile solo dagli Admin"
+    - "&eTasto Destro &8→ &7Sfoglia Oggetti"
+    - "&eShift + Tasto Destro &8→ &7Apri Impostazioni / Crediti"

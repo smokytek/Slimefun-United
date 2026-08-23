@@ -1,0 +1,607 @@
+name: Energia ed Elettricità di Slimefun
+translations:
+  ENERGY_REGULATOR:
+    name: "&6Regolatore di Energia"
+    lore:
+    - ""
+    - "&fComponente Principale di una Rete Energetica"
+  ENERGY_CONNECTOR:
+    name: "&eConnettore di Energia"
+    lore:
+    - "%sftrlore_Range_6%"
+    - ""
+    - "&fPosiziona questo tra le macchine"
+    - "&fe i generatori per collegarli"
+    - "&fal tuo regolatore."
+  SMALL_CAPACITOR:
+    name: "&aCondensatore di Energia Piccolo"
+    lore:
+    - "%sftrlore_Range_6%"
+    - ""
+    - "%sftrlore_Machine_Basic_Capacitor%"
+    - "%sftrlore_PowerCapacity_128%"
+  MEDIUM_CAPACITOR:
+    name: "&aCondensatore di Energia Medio"
+    lore:
+    - "%sftrlore_Range_6%"
+    - ""
+    - "%sftrlore_Machine_Average_Capacitor%"
+    - "%sftrlore_PowerCapacity_512%"
+  BIG_CAPACITOR:
+    name: "&aCondensatore di Energia Grande"
+    lore:
+    - "%sftrlore_Range_6%"
+    - ""
+    - "%sftrlore_Machine_Medium_Capacitor%"
+    - "%sftrlore_PowerCapacity_1024%"
+  LARGE_CAPACITOR:
+    name: "&aCondensatore di Energia Largo"
+    lore:
+    - "%sftrlore_Range_6%"
+    - ""
+    - "%sftrlore_Machine_Good_Capacitor%"
+    - "%sftrlore_PowerCapacity_8192%"
+  CARBONADO_EDGED_CAPACITOR:
+    name: "&aCondensatore di Energia con Bordi di Carbonato"
+    lore:
+    - "%sftrlore_Range_6%"
+    - ""
+    - "%sftrlore_Machine_EndGame_Capacitor%"
+    - "%sftrlore_PowerCapacity_65536%"
+  ENERGIZED_CAPACITOR:
+    name: "&aCondensatore di Energia Energizzato"
+    lore:
+    - "%sftrlore_Range_6%"
+    - ""
+    - "%sftrlore_Machine_EndGame_Capacitor%"
+    - "%sftrlore_PowerCapacity_524288%"
+  SOLAR_GENERATOR:
+    name: "&bGeneratore Solare"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Generator%"
+    - "%sftrlore_PowerBuffer_0%"
+    - "%sftrlore_PowerPerSecond_4%"
+  SOLAR_GENERATOR_2:
+    name: "&cGeneratore Solare Avanzato"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Generator%"
+    - "%sftrlore_PowerBuffer_0%"
+    - "%sftrlore_PowerPerSecond_16%"
+  SOLAR_GENERATOR_3:
+    name: "&4Generatore Solare al Carbonato"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Generator%"
+    - "%sftrlore_PowerBuffer_0%"
+    - "%sftrlore_PowerPerSecond_64%"
+  SOLAR_GENERATOR_4:
+    name: "&eGeneratore Solare Energizzato"
+    lore:
+    - ""
+    - "&9Funziona di Notte"
+    - ""
+    - "%sftrlore_Machine_EndGame_Generator%"
+    - "%sftrlore_PowerBuffer_0%"
+    - "%sftrlore_PowerPerSecond_256% (Giorno)"
+    - "%sftrlore_PowerPerSecond_128% (Notte)"
+  CHARGING_BENCH:
+    name: "&6Banco di Ricarica"
+    lore:
+    - ""
+    - "&fRicarica oggetti come i Jetpack"
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_PowerBuffer_128%"
+    - "&8⇨ &e⚡ &7Perdita di Energia: &c50%"
+  ELECTRIC_FURNACE:
+    name: "&cForno Elettrico"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_4%"
+  ELECTRIC_FURNACE_2:
+    name: "&cForno Elettrico &7- &eII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_2%"
+    - "%sftrlore_PowerPerSecond_6%"
+  ELECTRIC_FURNACE_3:
+    name: "&cForno Elettrico &7- &eIII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_4%"
+    - "%sftrlore_PowerPerSecond_10%"
+  ELECTRIC_GOLD_PAN:
+    name: "&6Setaccio d'Oro Elettrico"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_2%"
+  ELECTRIC_GOLD_PAN_2:
+    name: "&6Setaccio d'Oro Elettrico &7(&eII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_Speed_3%"
+    - "%sftrlore_PowerPerSecond_4%"
+  ELECTRIC_GOLD_PAN_3:
+    name: "&6Setaccio d'Oro Elettrico &7(&eIII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_10%"
+    - "%sftrlore_PowerPerSecond_14%"
+  ELECTRIC_DUST_WASHER:
+    name: "&3Lavatrice di Polveri Elettrica"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_6%"
+  ELECTRIC_DUST_WASHER_2:
+    name: "&3Lavatrice di Polveri Elettrica &7(&eII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_Speed_2%"
+    - "%sftrlore_PowerPerSecond_10%"
+  ELECTRIC_DUST_WASHER_3:
+    name: "&3Lavatrice di Polveri Elettrica &7(&eIII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_10%"
+    - "%sftrlore_PowerPerSecond_30%"
+  ELECTRIC_INGOT_FACTORY:
+    name: "&cFabbrica di Lingotti Elettrica"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_8%"
+  ELECTRIC_INGOT_FACTORY_2:
+    name: "&cFabbrica di Lingotti Elettrica &7(&eII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Basic_Machine%"
+    - "%sftrlore_Speed_2%"
+    - "%sftrlore_PowerPerSecond_14%"
+  ELECTRIC_INGOT_FACTORY_3:
+    name: "&cFabbrica di Lingotti Elettrica &7(&eIII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_8%"
+    - "%sftrlore_PowerPerSecond_40%"
+  ELECTRIFIED_CRUCIBLE:
+    name: "&cCrogiolo Elettrificato"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_48%"
+  ELECTRIFIED_CRUCIBLE_2:
+    name: "&cCrogiolo Elettrificato &7- &eII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_2%"
+    - "%sftrlore_PowerPerSecond_80%"
+  ELECTRIFIED_CRUCIBLE_3:
+    name: "&cCrogiolo Elettrificato &7- &eIII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_4%"
+    - "%sftrlore_PowerPerSecond_120%"
+  ELECTRIC_ORE_GRINDER:
+    name: "&cFrantumatrice di Minerali Elettrica"
+    lore:
+    - ""
+    - "&fFunziona come Frantumatore di Minerali e Mola"
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_12%"
+  ELECTRIC_ORE_GRINDER_2:
+    name: "&cFrantumatrice di Minerali Elettrica &7(&eII&7)"
+    lore:
+    - ""
+    - "&fFunziona come Frantumatore di Minerali e Mola"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_4%"
+    - "%sftrlore_PowerPerSecond_30%"
+  ELECTRIC_ORE_GRINDER_3:
+    name: "&cFrantumatrice di Minerali Elettrica &7(&eIII&7)"
+    lore:
+    - ""
+    - "&fFunziona come Frantumatore di Minerali e Mola"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_10%"
+    - "%sftrlore_PowerPerSecond_90%"
+  HEATED_PRESSURE_CHAMBER:
+    name: "&cCamera di Pressione Riscaldata"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_10%"
+  HEATED_PRESSURE_CHAMBER_2:
+    name: "&cCamera di Pressione Riscaldata &7- &eII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_5%"
+    - "%sftrlore_PowerPerSecond_44%"
+  ELECTRIC_INGOT_PULVERIZER:
+    name: "&cPolverizzatore di Lingotti Elettrico"
+    lore:
+    - ""
+    - "&fPolverizza i Lingotti in Polvere"
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_14%"
+  COAL_GENERATOR:
+    name: "&cGeneratore a Carbone"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Average_Generator%"
+    - "%sftrlore_PowerBuffer_64%"
+    - "%sftrlore_PowerPerSecond_16%"
+  COAL_GENERATOR_2:
+    name: "&cGeneratore a Carbone &7(&eII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Advanced_Generator%"
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_30%"
+  BIO_REACTOR:
+    name: "&2Bio Reattore"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Average_Generator%"
+    - "%sftrlore_PowerBuffer_128%"
+    - "%sftrlore_PowerPerSecond_8%"
+  AUTO_DRIER:
+    name: "&6Essiccatore Automatico"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_10%"
+  AUTO_BREWER:
+    name: "&6Distillatore Automatico"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_12%"
+  ELECTRIC_PRESS:
+    name: "&ePressa Elettrica"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_16%"
+  ELECTRIC_PRESS_2:
+    name: "&ePressa Elettrica &7- &eII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_3%"
+    - "%sftrlore_PowerPerSecond_40%"
+  MAGNESIUM_GENERATOR:
+    name: "&cGeneratore a Magnesio"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Generator%"
+    - "%sftrlore_PowerBuffer_128%"
+    - "%sftrlore_PowerPerSecond_36%"
+  AUTO_ENCHANTER:
+    name: "&5Incantatore Automatico"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_18%"
+  AUTO_ENCHANTER_2:
+    name: "&5Incantatore Automatico &7- &eII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_3%"
+    - "%sftrlore_PowerPerSecond_48%"
+  AUTO_DISENCHANTER:
+    name: "&5Disincantatore Automatico"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_18%"
+  AUTO_DISENCHANTER_2:
+    name: "&5Disincantatore Automatico &7- &eII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_3%"
+    - "%sftrlore_PowerPerSecond_48%"
+  AUTO_ANVIL:
+    name: "&7Incudine Automatica"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "&8⇨ &7Fattore di Riparazione: 10%"
+    - "%sftrlore_PowerPerSecond_24%"
+  AUTO_ANVIL_2:
+    name: "&7Incudine Automatica Mk.II"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "&8⇨ &7Fattore di Riparazione: 25%"
+    - "%sftrlore_PowerPerSecond_32%"
+  BOOK_BINDER:
+    name: "&6Rilegatore di Libri"
+    lore:
+    - ""
+    - "&fUnisce più libri incantati in uno solo."
+    - ""
+    - "%sftrlore_Machine_Medium_Machine%"
+    - "%sftrlore_PowerPerSecond_16%"
+  REFINERY:
+    name: "&cRaffin​eria"
+    lore:
+    - ""
+    - "&fRaffina il Petrolio per produrre Carburante"
+    - ""
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_64%"
+  LAVA_GENERATOR:
+    name: "&6Generatore a Lava"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Average_Generator%"
+    - "%sftrlore_PowerBuffer_512%"
+    - "%sftrlore_PowerPerSecond_20%"
+  LAVA_GENERATOR_2:
+    name: "&6Generatore a Lava &7(&eII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Advanced_Generator%"
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_PowerPerSecond_40%"
+  COMBUSTION_REACTOR:
+    name: "&cReattore a Combustione"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Advanced_Generator%"
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_24%"
+  FOOD_FABRICATOR:
+    name: "&cFabbricatore di Cibo"
+    lore:
+    - ""
+    - "&fProduce &aCibo Organico"
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_14%"
+  FOOD_FABRICATOR_2:
+    name: "&cFabbricatore di Cibo &7(&eII&7)"
+    lore:
+    - ""
+    - "&fProduce &aCibo Organico"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_6%"
+    - "%sftrlore_PowerBuffer_512%"
+    - "%sftrlore_PowerPerSecond_48%"
+  AUTO_BREEDER:
+    name: "&eAllevatore Automatico"
+    lore:
+    - ""
+    - "&fFunziona con &aCibo Organico"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_Power_60_/Animal%"
+  ANIMAL_GROWTH_ACCELERATOR:
+    name: "&bAcceleratore di Crescita Animale"
+    lore:
+    - ""
+    - "&fFunziona con &aCibo Organico"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_PowerPerSecond_28%"
+  TREE_GROWTH_ACCELERATOR:
+    name: "&aAcceleratore di Crescita degli Alberi"
+    lore:
+    - ""
+    - "&fFunziona con &eFertilizzante Organico"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "&8⇨ &7Raggio: 9x9"
+    - "&8⇨ &7Velocità: &a4/tempo"
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_PowerPerSecond_48%"
+  XP_COLLECTOR:
+    name: "&aRaccoglitore di EXP"
+    lore:
+    - ""
+    - "&fRaccoglie l'Esperienza vicina e la immagazzina"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_PowerPerSecond_20%"
+  FOOD_COMPOSTER:
+    name: "&cCompostiera Alimentare"
+    lore:
+    - ""
+    - "&fProduce &eFertilizzante Organico"
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_16%"
+  FOOD_COMPOSTER_2:
+    name: "&cCompostiera Alimentare &7(&eII&7)"
+    lore:
+    - ""
+    - "&fProduce &eFertilizzante Organico"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_10%"
+    - "%sftrlore_PowerBuffer_512%"
+    - "%sftrlore_PowerPerSecond_52%"
+  CROP_GROWTH_ACCELERATOR:
+    name: "&aAcceleratore di Crescita dei Raccolti"
+    lore:
+    - ""
+    - "&fFunziona con &eFertilizzante Organico"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "&8⇨ &7Raggio: 7x7"
+    - "&8⇨ &7Velocità: &a3/tempo"
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_PowerPerSecond_50%"
+  CROP_GROWTH_ACCELERATOR_2:
+    name: "&aAcceleratore di Crescita dei Raccolti &7(&eII&7)"
+    lore:
+    - ""
+    - "&fFunziona con &eFertilizzante Organico"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "&8⇨ &7Raggio: 9x9"
+    - "&8⇨ &7Velocità: &a4/tempo"
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_PowerPerSecond_60%"
+  FREEZER:
+    name: "&bCongelatore"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_18%"
+  FREEZER_2:
+    name: "&bCongelatore &7(&eII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_2%"
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_30%"
+  FREEZER_3:
+    name: "&bCongelatore &7(&eIII&7)"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_3%"
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_42%"
+  NUCLEAR_REACTOR:
+    conditions:
+      match-name: true
+    name: "&2Reattore Nucleare"
+    lore:
+    - ""
+    - "&fRichiede Raffreddamento!"
+    - "&8⇨ &bDeve essere circondato da Acqua"
+    - "&8⇨ &bDeve essere rifornito di Celle Refrigeranti"
+    - ""
+    - "%sftrlore_Machine_EndGame_Generator%"
+    - "%sftrlore_PowerBuffer_16384%"
+    - "%sftrlore_PowerPerSecond_500%"
+  NETHERSTAR_REACTOR:
+    name: "&fReattore a Stella del Nether"
+    lore:
+    - ""
+    - "&fFunziona con Stelle del Nether"
+    - "&8⇨ &bDeve essere circondato da Acqua"
+    - "&8⇨ &bDeve essere rifornito di Celle Refrigeranti al Ghiaccio del Nether"
+    - ""
+    - "%sftrlore_Machine_EndGame_Generator%"
+    - "%sftrlore_PowerBuffer_32768%"
+    - "%sftrlore_PowerPerSecond_1024%"
+    - "&8⇨ &4Causa l'effetto Wither alle Entità vicine"
+  FLUID_PUMP:
+    name: "&9Pompa per Fluidi"
+    lore:
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "%sftrlore_PowerPerSecond_32%"
+  CARBON_PRESS:
+    name: "&cPressa al Carbonio"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_20%"
+  CARBON_PRESS_2:
+    name: "&cPressa al Carbonio &7- &eII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_3%"
+    - "%sftrlore_PowerPerSecond_50%"
+  CARBON_PRESS_3:
+    name: "&cPressa al Carbonio &7- &eIII"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_15%"
+    - "%sftrlore_PowerPerSecond_180%"
+  ELECTRIC_SMELTERY:
+    name: "&cFonderia Elettrica"
+    lore:
+    - ""
+    - "&4Solo Leghe, non fonde Polveri in Lingotti"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_20%"
+  ELECTRIC_SMELTERY_2:
+    name: "&cFonderia Elettrica &7- &eII"
+    lore:
+    - ""
+    - "&4Solo Leghe, non fonde Polveri in Lingotti"
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "%sftrlore_Speed_3%"
+    - "%sftrlore_PowerPerSecond_40%"
+  IRON_GOLEM_ASSEMBLER:
+    name: "&6Assemblatore di Golem di Ferro"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "&8⇨ &7Cooldown: &b30 Secondi"
+    - "%sftrlore_PowerBuffer_4096%"
+    - "%sftrlore_Power_2048_/Golem%"
+  WITHER_ASSEMBLER:
+    name: "&5Assemblatore di Wither"
+    lore:
+    - ""
+    - "%sftrlore_Machine_EndGame_Machine%"
+    - "&8⇨ &7Cooldown: &b30 Secondi"
+    - "%sftrlore_PowerBuffer_4096%"
+    - "%sftrlore_Power_4096_/Wither%"
+  PRODUCE_COLLECTOR:
+    name: "&bRaccoglitore di Prodotti"
+    lore:
+    - ""
+    - "&fQuesta macchina ti permette di"
+    - "&fraccogliere i prodotti dagli animali vicini."
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "%sftrlore_PowerBuffer_512%"
+    - "%sftrlore_PowerPerSecond_32%"

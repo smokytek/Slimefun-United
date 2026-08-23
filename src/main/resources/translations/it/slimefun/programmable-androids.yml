@@ -1,0 +1,105 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Automa Programmabile
+conditions:
+  match-name: true
+translations:
+  ANDROID_INTERFACE_ITEMS:
+    name: "&7Interfaccia Automa &9(Oggetti)"
+    lore:
+    - ""
+    - "&fGli oggetti immagazzinati in un Automa"
+    - "&verranno inseriti in questa Interfaccia"
+    - "&fquando il suo Script gli dirà di farlo"
+  ANDROID_INTERFACE_FUEL:
+    name: "&7Interfaccia Automa &c(Carburante)"
+    lore:
+    - ""
+    - "&fGli oggetti immagazzinati in questa Interfaccia"
+    - "&verranno inseriti in uno Slot di Carburante di un Automa"
+    - "&fquando il suo Script gli dirà di farlo"
+  PROGRAMMABLE_ANDROID:
+    name: "&cAutoma Programmabile &7(Normale)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Nessuna"
+    - "&8⇨ &7Efficienza Carburante: 1.0x"
+  PROGRAMMABLE_ANDROID_MINER:
+    name: "&cAutoma Programmabile &7(Minatore)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Minare"
+    - "&8⇨ &7Efficienza Carburante: 1.0x"
+  PROGRAMMABLE_ANDROID_FARMER:
+    name: "&cAutoma Programmabile &7(Agricoltore)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Coltivare"
+    - "&8⇨ &7Efficienza Carburante: 1.0x"
+  PROGRAMMABLE_ANDROID_WOODCUTTER:
+    name: "&cAutoma Programmabile &7(Taglialegna)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Tagliare Legna"
+    - "&8⇨ &7Efficienza Carburante: 1.0x"
+  PROGRAMMABLE_ANDROID_FISHERMAN:
+    name: "&cAutoma Programmabile &7(Pescatore)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Pescare"
+    - "&8⇨ &7Percentuale di Successo: 10%"
+    - "&8⇨ &7Efficienza Carburante: 1.0x"
+  PROGRAMMABLE_ANDROID_BUTCHER:
+    name: "&cAutoma Programmabile &7(Macellaio)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Macellare"
+    - "&8⇨ &7Danno: 4"
+    - "&8⇨ &7Efficienza Carburante: 1.0x"
+  PROGRAMMABLE_ANDROID_2:
+    name: "&cAutoma Programmabile Avanzato &7(Normale)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Nessuna"
+    - "&8⇨ &7Efficienza Carburante: 1.5x"
+  PROGRAMMABLE_ANDROID_2_FISHERMAN:
+    name: "&cAutoma Programmabile Avanzato &7(Pescatore)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Pescare"
+    - "&8⇨ &7Percentuale di Successo: 20%"
+    - "&8⇨ &7Efficienza Carburante: 1.5x"
+  PROGRAMMABLE_ANDROID_2_BUTCHER:
+    name: "&cAutoma Programmabile Avanzato &7(Macellaio)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Macellare"
+    - "&8⇨ &7Danno: 8"
+    - "&8⇨ &7Efficienza Carburante: 1.5x"
+  PROGRAMMABLE_ANDROID_2_FARMER:
+    name: "&cAutoma Programmabile Avanzato &7(Agricoltore)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Coltivare"
+    - "&8⇨ &7Efficienza Carburante: 1.5x"
+    - "&8⇨ &7Può anche raccogliere Piante ExoticGarden"
+  PROGRAMMABLE_ANDROID_3:
+    name: "&eAutoma Programmabile Quantistico &7(Normale)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Nessuna"
+    - "&8⇨ &7Efficienza Carburante: 3.0x"
+  PROGRAMMABLE_ANDROID_3_FISHERMAN:
+    name: "&eAutoma Programmabile Quantistico &7(Pescatore)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Pescare"
+    - "&8⇨ &7Percentuale di Successo: 30%"
+    - "&8⇨ &7Efficienza Carburante: 8.0x"
+  PROGRAMMABLE_ANDROID_3_BUTCHER:
+    name: "&eAutoma Programmabile Quantistico &7(Macellaio)"
+    lore:
+    - ""
+    - "&8⇨ &7Funzione: Macellare"
+    - "&8⇨ &7Danno: 20"
+    - "&8⇨ &7Efficienza Carburante: 8.0x"

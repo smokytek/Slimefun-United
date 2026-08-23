@@ -1,0 +1,111 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Oggetti Utili
+translations:
+  PORTABLE_CRAFTER:
+    name: "&6Banco da Lavoro Portatile"
+    lore:
+    - "&a&oUna crafting table portatile..."
+    - ""
+    - "%sftrlore_RightClickToOpen%"
+  PORTABLE_DUSTBIN:
+    name: "&6Cestino Portatile"
+    lore:
+    - "&fIl tuo distruttore di oggetti portatile"
+    - ""
+    - "%sftrlore_RightClickToOpen%"
+  RAG:
+    name: "&cCerotto"
+    lore:
+    - ""
+    - "&aLivello I - Fornitura Medica"
+    - ""
+    - "&fRipristina 2 Cuori"
+    - "&fEstingue le fiamme"
+    - ""
+    - "%sftrlore_RightClickToUse%"
+  BANDAGE:
+    name: "&cBenda"
+    lore:
+    - ""
+    - "&aLivello II - Fornitura Medica"
+    - ""
+    - "&fRipristina 4 Cuori"
+    - "&fEstingue le fiamme"
+    - ""
+    - "%sftrlore_RightClickToUse%"
+  SPLINT:
+    name: "&cStampella"
+    lore:
+    - ""
+    - "&aLivello I - Fornitura Medica"
+    - ""
+    - "&fRipristina 2 Cuori"
+    - ""
+    - "%sftrlore_RightClickToUse%"
+  VITAMINS:
+    name: "&cVitamine"
+    lore:
+    - ""
+    - "&aLivello III - Fornitura Medica"
+    - ""
+    - "&fRipristina 4 Cuori"
+    - "&fEstingue le fiamme"
+    - "&fCura Veleno/Wither/Radiazioni"
+    - ""
+    - "%sftrlore_RightClickToUse%"
+  MEDICINE:
+    name: "&cParacetamolo"
+    lore:
+    - ""
+    - "&aLivello III - Fornitura Medica"
+    - ""
+    - "&fRipristina 4 Cuori"
+    - "&fEstingue le fiamme"
+    - "&fCura Veleno/Wither/Radiazioni"
+  SMALL_BACKPACK:
+    name: "&eZaino Piccolo"
+    lore-overrides:
+      2: "&7Dimensioni: &e9"
+      5: "%sftrlore_RightClickToOpen%"
+  MEDIUM_BACKPACK:
+    conditions:
+      match-name: true
+    name: "&eBackpack"
+    lore-overrides:
+      2: "&7Dimensioni: &e18"
+      5: "%sftrlore_RightClickToOpen%"
+  LARGE_BACKPACK:
+    name: "&eZaino Grande"
+    lore-overrides:
+      2: "&7Dimensioni: &e27"
+      5: "%sftrlore_RightClickToOpen%"
+  WOVEN_BACKPACK:
+    name: "&eZaino di Cuoio"
+    lore-overrides:
+      2: "&7Dimensioni: &e36"
+      5: "%sftrlore_RightClickToOpen%"
+  GILDED_BACKPACK:
+    name: "&eZaino Dorato"
+    lore-overrides:
+      2: "&7Dimensioni: &e45"
+      5: "%sftrlore_RightClickToOpen%"
+  RADIANT_BACKPACK:
+    name: "&eZaino Radiante"
+    lore-overrides:
+      2: "&7Dimensioni: &e54"
+      5: "%sftrlore_RightClickToOpen%"
+  COOLER:
+    name: "&bBorsa Frigo"
+    lore-overrides:
+      1: "&fTi permette di depositare Succhi/Frullati"
+      2: "&fe consumarli automaticamente quando ne hai bisogno"
+      3: "&fmantenendolo nell'inventario"
+      5: "&7Dimensioni: &e27"
+      8: "%sftrlore_RightClickToOpen%"
+  TAPE_MEASURE:
+    name: "&6Metro a Nastro"
+    lore:
+    - ""
+    - "&eAbbassati + Click Destro &7per fissare un punto di riferimento"
+    - "&eClick Destro &7per misurare"

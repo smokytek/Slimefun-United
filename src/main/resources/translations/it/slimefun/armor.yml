@@ -1,0 +1,78 @@
+### These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Armatura Slimefun
+translations:
+  DAMASCUS_STEEL_HELMET:
+    name: "&7Elmo d'Acciaio di Damasco"
+  DAMASCUS_STEEL_CHESTPLATE:
+    conditions:
+      match-name: true
+    name: "&7Corazza d'Acciaio di Damasco"
+  DAMASCUS_STEEL_LEGGINGS:
+    name: "&7Gambali d'Acciaio di Damasco"
+  DAMASCUS_STEEL_BOOTS:
+    name: "&7Stivali d'Acciaio di Damasco"
+  REINFORCED_ALLOY_HELMET:
+    name: "&bElmo Rinforzato"
+  REINFORCED_ALLOY_CHESTPLATE:
+    name: "&bCorazza Rinforzata"
+  REINFORCED_ALLOY_LEGGINGS:
+    name: "&bGambali Rinforzati"
+  REINFORCED_ALLOY_BOOTS:
+    name: "&bStivali Rinforzati"
+  CACTUS_HELMET:
+    name: "&2Elmo di Cactus"
+  CACTUS_CHESTPLATE:
+    name: "&2Corazza di Cactus"
+  CACTUS_LEGGINGS:
+    name: "&2Gambali di Cactus"
+  CACTUS_BOOTS:
+    name: "&2Stivali di Cactus"
+  GILDED_IRON_HELMET:
+    name: "&6Elmo di Ferro Dorato"
+  GILDED_IRON_CHESTPLATE:
+    name: "&6Corazza di Ferro Dorato"
+  GILDED_IRON_LEGGINGS:
+    name: "&6Gambali di Ferro Dorato"
+  GILDED_IRON_BOOTS:
+    name: "&6Stivali di Ferro Dorato"
+  SCUBA_HELMET:
+    name: "&cElmo da Sub"
+    lore:
+    - ""
+    - "&7Permette di respirare sott'acqua"
+    - ""
+    - "&6Effetti set completo:"
+    - "&e- Immunità alle radiazioni"
+    - "&e- Protezione dalle punture d'ape"
+  HAZMAT_CHESTPLATE:
+    name: "&cTuta Nucleare"
+    lore:
+    - ""
+    - "&7Permette di camminare nel fuoco e nella lava"
+    - ""
+    - "&6Effetti set completo:"
+    - "&e- Immunità alle radiazioni"
+    - "&e- Protezione dalle punture d'ape"
+  HAZMAT_LEGGINGS:
+    name: "&cGambali della Tuta Nucleare"
+    lore:
+    - ""
+    - "&6Effetti set completo:"
+    - "&e- Immunità alle radiazioni"
+    - "&e- Protezione dalle punture d'ape"
+  RUBBER_BOOTS:
+    name: "&cStivali della Tuta Nucleare"
+    lore:
+    - ""
+    - "&6Effetti set completo:"
+    - "&e- Immunità alle radiazioni"
+    - "&e- Protezione dalle punture d'ape"
+  GOLD_12K_HELMET:
+    name: "&6Elmo d'Oro &7(12 Carati)"
+  GOLD_12K_CHESTPLATE:
+    name: "&6Corazza d'Oro &7(12 Carati)"
+  GOLD_12K_LEGGINGS:
+    name: "&6Gambali d'Oro &7(12 Carati)"
+  GOLD_12K_BOOTS:
+    name: "&6Stivali d'Oro &7(12 Carati)"

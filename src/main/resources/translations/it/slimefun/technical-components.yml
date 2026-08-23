@@ -1,0 +1,70 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Technical Components
+translations:
+  BASIC_CIRCUIT_BOARD:
+    name: "&bBreadBoard"
+  ADVANCED_CIRCUIT_BOARD:
+    name: "&bBreadBoard Avanzata"
+  BATTERY:
+    name: "&6Batteria"
+  STEEL_THRUSTER:
+    name: "&7&lPropulsore in Acciaio"
+  POWER_CRYSTAL:
+    name: "&c&lCristallo del Potere"
+  SOLAR_PANEL:
+    name: "&9Cella Fotovoltaica"
+    lore:
+    - ""
+    - "&7Componente essenziale per la"
+    - "&7costruzione di un &bGeneratore Solare&7."
+  REINFORCED_CLOTH:
+    name: "&bTessuto Rinforzato"
+    lore:
+    - ""
+    - "&fQuesto tessuto è rinforzato"
+    - "&fcon il &bPiombo &fper proteggere da"
+    - "&fsostanze radioattive"
+  MAGNET:
+    name: "&cMagnete"
+  ELECTRO_MAGNET:
+    name: "&cMagnete Elettrico"
+  ELECTRIC_MOTOR:
+    name: "&cMotore Elettrico"
+  HEATING_COIL:
+    conditions:
+      match-name: true
+    name: "&cSerpentina"
+  COPPER_WIRE:
+    name: "&6Cavo di Rame"
+    lore:
+    - ""
+    - "&6Componente essenziale per la costruzione di"
+    - "&6quasi tutti i macchinari elettrici"
+  HARDENED_GLASS:
+    name: "&7Vetro Rinforzato"
+    lore:
+    - ""
+    - "&fResiste alle Esplosioni"
+  COOLING_UNIT:
+    name: "&bUnità di Raffreddamento"
+  WITHER_PROOF_OBSIDIAN:
+    name: "&5Ossidiana Anti-Wither"
+    lore:
+    - ""
+    - "&fResiste alle Esplosioni"
+    - "&fResiste ai Boss Wither"
+  PLASTIC_SHEET:
+    name: "&fFoglio di Plastica"
+  ANDROID_MEMORY_CORE:
+    name: "&bMemoria Centrale Automa"
+  WITHER_PROOF_GLASS:
+    name: "&5Vetro Anti-Wither"
+    lore:
+    - ""
+    - "&fResiste alle Esplosioni"
+    - "&fResiste ai Boss Wither"
+  REACTOR_COLLANT_CELL:
+    name: "&bCella di Raffreddamento del Reattore"
+  NETHER_ICE_COOLANT_CELL:
+    name: "&6Cella di Raffreddamento di Ghiaccio del Nether"

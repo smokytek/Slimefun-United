@@ -1,0 +1,205 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Resources
+translations:
+  REINFORCED_ALLOY_INGOT:
+    name: "&b&lLingotto di Lega Rinforzata"
+  HARDENED_METAL_INGOT:
+    name: "&b&lLingotto di Metallo Indurito"
+  DAMASCUS_STEEL_INGOT:
+    name: "&b&lLingotto di Acciao Damasco"
+  STEEL_INGOT:
+    name: "&bLingotto di Acciaio"
+  BRONZE_INGOT:
+    name: "&bLingotto di Bronzo"
+  DURALUMIN_INGOT:
+    name: "&bLingotto di Duralluminio"
+  BILLON_INGOT:
+    name: "&bLingotto di Biglione"
+  BRASS_INGOT:
+    name: "&bLingotto di Ottone"
+  ALUMINUM_BRASS_INGOT:
+    name: "&bLingotto di Ottone di Alluminio"
+  ALUMINUM_BRONZE_INGOT:
+    name: "&bLingotto di Bronzo di Alluminio"
+  ALUMINUM_STEEL_INGOT:
+    name: "&bLingotto di Acciaio di Alluminio"
+  CORINTHIAN_BRONZE_INGOT:
+    name: "&bLingotto di Bronzo Corinzio"
+  SOLDER_INGOT:
+    name: "&bLingotto di Stagno"
+  SYNTHETIC_SAPPHIRE:
+    conditions:
+      match-name: true
+    name: "&bLapis Sintetico"
+    lore:
+    - ""
+    - "&fQuesto oggetto può essere usato in"
+    - "&fun banco di lavoro e sostiuire un lapislazzulo"
+  SYNTHETIC_DIAMOND:
+    name: "&bDiamante Sintetico"
+    lore:
+    - ""
+    - "&fQuesto oggetto può essere usato in"
+    - "&fun banco di lavoro e sostiuire un diamante"
+  RAW_CARBONADO:
+    name: "&bCarbonato Grezzo"
+  NICKEL_INGOT:
+    name: "&bLingotto di Nickel"
+  COBALT_INGOT:
+    name: "&9Lingotto di Cobalto"
+  CARBONADO:
+    name: "&b&lCarbonato Raffinato"
+    lore:
+    - ""
+    - "&7&oDiamante Nero"
+  FERROSILICON:
+    name: "&bLingotto di Ferrosilicio"
+  IRON_DUST:
+    name: "&6Polvere di Ferro"
+  GOLD_DUST:
+    name: "&6Polvere d'Oro"
+  COPPER_DUST:
+    name: "&6Polvere di Rame"
+  TIN_DUST:
+    name: "&6Polvere di Stagno"
+  SILVER_DUST:
+    name: "&6Polvere d'Argento"
+  LEAD_DUST:
+    name: "&6Polvere di Piombo"
+  ALUMINUM_DUST:
+    name: "&6Polvere di Alluminio"
+  ZINC_DUST:
+    name: "&6Polvere di Zinco"
+  MAGNESIUM_DUST:
+    name: "&6Polvere di Magnesio"
+  COPPER_INGOT:
+    name: "&bLingotto di Rame"
+  TIN_INGOT:
+    name: "&bLingotto di Stagno"
+  SILVER_INGOT:
+    name: "&bLingotto d'Argento"
+  LEAD_INGOT:
+    name: "&bLingotto di Piombo"
+  ALUMINUM_INGOT:
+    name: "&bLingotto di Alluminio"
+  ZINC_INGOT:
+    name: "&bLingotto di Zinco"
+  MAGNESIUM_INGOT:
+    name: "&bLingotto di Magnesio"
+  SULFATE:
+    name: "&bSolfato"
+  CARBON:
+    name: "&ePepita di Carbone"
+  COMPRESSED_CARBON:
+    name: "&cCarbone Compresso"
+  CARBON_CHUNK:
+    name: "&4Lingotto di Carbone"
+  GOLD_24K:
+    name: "&fLingotto d'Oro &7(24-Carati)"
+  GOLD_22K:
+    name: "&fLingotto d'Oro &7(22-Carati)"
+  GOLD_20K:
+    name: "&fLingotto d'Oro &7(20-Carati)"
+  GOLD_18K:
+    name: "&fLingotto d'Oro &7(18-Carati)"
+  GOLD_16K:
+    name: "&fLingotto d'Oro &7(16-Carati)"
+  GOLD_14K:
+    name: "&fLingotto d'Oro &7(14-Carati)"
+  GOLD_12K:
+    name: "&fLingotto d'Oro &7(12-Carati)"
+  GOLD_10K:
+    name: "&fLingotto d'Oro &7(10-Carati)"
+  GOLD_8K:
+    name: "&fLingotto d'Oro &7(8-Carati)"
+  GOLD_6K:
+    name: "&fLingotto d'Oro &7(6-Carati)"
+  GOLD_4K:
+    name: "&fLingotto d'Oro &7(4-Carati)"
+  SILICON:
+    name: "&6Silicone"
+  GILDED_IRON:
+    name: "&6&lFerro Dorato"
+  SYNTHETIC_EMERALD:
+    name: "&bSmeraldo Sintetico"
+    lore:
+    - ""
+    - "&fQuesto oggetto può essere usato"
+    - "&fper fare scambi con i villager"
+  URANIUM:
+    conditions:
+      match-lore: true
+    name: "&4Uranio"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_High%"
+    - "%sftrlore_HazmatSuitRequired%"
+  REDSTONE_ALLOY:
+    name: "&cLingotto di Lega di Redstone"
+  MAGNESIUM_SALT:
+    conditions:
+      match-lore: true
+    name: "&cSali di Magnesio"
+    lore:
+    - ""
+    - "&7Una sostanza altamente infiammabile"
+    - "&7usata in un Generatore a Magnesio"
+  BUCKET_OF_OIL:
+    name: "&fSecchio di Petrolio"
+  BUCKET_OF_FUEL:
+    name: "&fSecchio di Carburante"
+  NETHER_ICE:
+    name: "&eGhiaccio del Nether"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_Moderate%"
+    - "%sftrlore_HazmatSuitRequired%"
+  BLISTERING_INGOT:
+    name: "&6Lingotto Instabile &7(33%)"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_High%"
+    - "%sftrlore_HazmatSuitRequired%"
+  BLISTERING_INGOT_2:
+    name: "&6Lingotto Instabile &7(66%)"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_VeryHigh%"
+    - "%sftrlore_HazmatSuitRequired%"
+  BLISTERING_INGOT_3:
+    name: "&6Lingotto Instabile"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_VeryHigh%"
+    - "%sftrlore_HazmatSuitRequired%"
+  ENRICHED_NETHER_ICE:
+    name: "&eGhiaccio del Nether Arricchito"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_VeryHigh%"
+    - "%sftrlore_HazmatSuitRequired%"
+  NEPTUNIUM:
+    conditions:
+      match-lore: true
+    name: "&aNettunio"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_High%"
+    - "%sftrlore_HazmatSuitRequired%"
+  PLUTONIUM:
+    conditions:
+      match-lore: true
+    name: "&7Plutonio"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_VeryHigh%"
+    - "%sftrlore_HazmatSuitRequired%"
+  BOOSTED_URANIUM:
+    conditions:
+      match-lore: true
+    name: "&2Uranio Potenziato"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_VeryHigh%"
+    - "%sftrlore_HazmatSuitRequired%"

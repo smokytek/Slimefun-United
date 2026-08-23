@@ -1,0 +1,155 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Ender Talismans (Tier II)
+translations:
+  ENDER_ANVIL_TALISMAN:
+    name: "&5Talismano dell'End dell'Incudine"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fOgni Talismano può impedire ad"
+    - "&fun Attrezzo di rompersi, ma verrà"
+    - "&fconsumato"
+    - ""
+    - "&4&lATTENZIONE:"
+    - "&4Questo Talismano non funziona su"
+    - "&4Attrezzi troppo potenti a causa"
+    - "&4della loro complessità"
+  ENDER_MINER_TALISMAN:
+    name: "&5Talismano dell'End del Minatore"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ha il"
+    - "&f20% di probabilità di raddoppiare"
+    - "&fil numero di minerali minati"
+  ENDER_FARMER_TALISMAN:
+    name: "&5Talismano dell'End dell'Agricoltore"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ha il"
+    - "&f20% di probabilità di raddoppiare"
+    - "&fil numero di colture raccolte"
+  ENDER_HUNTER_TALISMAN:
+    name: "&5Talismano dell'End del Cacciatore"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ha il"
+    - "&f20% di probabilità di raddoppiare"
+    - "&fil numero di drop ottenuti uccidendo mostri"
+  ENDER_LAVA_TALISMAN:
+    name: "&5Talismano dell'End del Pirobata"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà Resistenza al Fuoco"
+    - "&fnon appena toccherai la lava"
+    - "&fma verrà consumato"
+  ENDER_WATER_TALISMAN:
+    name: "&5Talismano dell'End del Nuotatore"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà la capacità di respirare sott'acqua"
+    - "&fnon appena inizierai a soffocare"
+    - "&fma verrà consumato"
+  ENDER_ANGEL_TALISMAN:
+    name: "&5Talismano dell'End dell'Angelo"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ha il"
+    - "&f75% di probabilità di prevenire"
+    - "&fil danno da Caduta"
+  ENDER_FIRE_TALISMAN:
+    name: "&5Talismano dell'End del Pompiere"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà Resistenza al Fuoco"
+    - "&fnon appena inizierai a bruciare"
+    - "&fma verrà consumato"
+  ENDER_MAGICIAN_TALISMAN:
+    name: "&5Talismano dell'End del Mago"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà un Bonus di Fortuna del 80% durante l'incantamento"
+    - "&fQualche volta otterrai un Incantamento Extra"
+  ENDER_TRAVELLER_TALISMAN:
+    name: "&5Talismano dell'End del Viaggiatore"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà una possibilità del 60% di ottenere un Buff di Velocità quando inizi a correre"
+  ENDER_WARRIOR_TALISMAN:
+    name: "&5Talismano dell'End del Guerriero"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà Forza III ogni volta che vieni colpito"
+    - "&fma verrà consumato"
+  ENDER_KNIGHT_TALISMAN:
+    name: "&5Talismano dell'End del Cavaliere"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà una possibilità del 30% di ottenere un Buff di Rigenerazione per 5 Secondi ogni volta che vieni colpito"
+    - "&fma verrà consumato"
+  ENDER_CAVEMAN_TALISMAN:
+    name: "&5Talismano dell'End del Cavernicolo"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà una possibilità del 50% di ottenere un Buff di Velocità quando minacci qualsiasi minerale"
+  ENDER_WISE_TALISMAN:
+    name: "&5Talismano dell'End del Saggio"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà una possibilità del 20% di raddoppiare"
+    - "&fqualsiasi esperienza ottenuta"
+  ENDER_WHIRLWIND_TALISMAN:
+    name: "&5Talismano dell'End del Vortice"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario rifletterà"
+    - "&f60% di qualsiasi proiettile sparato contro di te."
+    - "&e&oSolo un tridente lanciato può"
+    - "&e&obypassare questo Talismano"
+  ENDER_WIZARD_TALISMAN:
+    name: "&5Talismano dell'End del Mago"
+    lore:
+    - "&7&oInfuso nell'End"
+    - ""
+    - "&fAvere questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà la possibilità di ottenere Fortuna Livello 4/5"
+    - "&fma anche ha una possibilità di ridurre il"
+    - "&flivello di alcuni Incantesimi sul tuo Oggetto"

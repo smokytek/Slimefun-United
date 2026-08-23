@@ -1,0 +1,190 @@
+name: Slimefun Magical Armor
+translations:
+  ENDER_HELMET:
+    conditions:
+      match-name: true
+    name: "&5&lElmo dell’End"
+    lore:
+    - ""
+    - "&a&oA volte è qui, a volte là!"
+  ENDER_CHESTPLATE:
+    name: "&5&lCorazza dell’End"
+    lore:
+    - ""
+    - "&a&oA volte è qui, a volte là!"
+  ENDER_LEGGINGS:
+    name: "&5&lGambali dell’End"
+    lore:
+    - ""
+    - "&a&oA volte è qui, a volte là!"
+  ENDER_BOOTS:
+    name: "&5&lStivali dell’End"
+    lore:
+    - ""
+    - "&a&oA volte è qui, a volte là!"
+    - ""
+    - "&9+ Nessun danno da Enderpearl"
+
+  SLIME_HELMET:
+    name: "&a&lElmo di Slime"
+    lore:
+    - ""
+    - "&a&oSensazione appiccicosa"
+  SLIME_CHESTPLATE:
+    name: "&a&lCorazza di Slime"
+    lore:
+    - ""
+    - "&a&oSensazione appiccicosa"
+  SLIME_LEGGINGS:
+    name: "&a&lGambali di Slime"
+    lore:
+    - ""
+    - "&a&oSensazione appiccicosa"
+    - ""
+    - "&9+ Velocità"
+  SLIME_BOOTS:
+    name: "&a&lStivali di Slime"
+    lore:
+    - ""
+    - "&a&oSensazione appiccicosa"
+    - ""
+    - "&9+ Salto potenziato"
+    - "&9+ Nessun danno da caduta"
+
+  GLOWSTONE_HELMET:
+    name: "&e&lElmo di Pietra Luminosa"
+    lore:
+    - ""
+    - "&a&oBrilla come il sole!"
+    - ""
+    - "&9+ Visione notturna"
+  GLOWSTONE_CHESTPLATE:
+    name: "&e&lCorazza di Pietra Luminosa"
+    lore:
+    - ""
+    - "&a&oBrilla come il sole!"
+    - ""
+    - "&9+ Visione notturna"
+  GLOWSTONE_LEGGINGS:
+    name: "&e&lGambali di Pietra Luminosa"
+    lore:
+    - ""
+    - "&a&oBrilla come il sole!"
+    - ""
+    - "&9+ Visione notturna"
+  GLOWSTONE_BOOTS:
+    name: "&e&lStivali di Pietra Luminosa"
+    lore:
+    - ""
+    - "&a&oBrilla come il sole!"
+    - ""
+    - "&9+ Visione notturna"
+
+  RAINBOW_HELMET:
+    name: "&d&lElmo Arcobaleno"
+    lore:
+    - ""
+    - "&fCambia ciclicamente tutti i colori dell’arcobaleno!"
+  RAINBOW_CHESTPLATE:
+    name: "&d&lCorazza Arcobaleno"
+    lore:
+    - ""
+    - "&fCambia ciclicamente tutti i colori dell’arcobaleno!"
+  RAINBOW_LEGGINGS:
+    name: "&d&lGambali Arcobaleno"
+    lore:
+    - ""
+    - "&fCambia ciclicamente tutti i colori dell’arcobaleno!"
+  RAINBOW_BOOTS:
+    name: "&d&lStivali Arcobaleno"
+    lore:
+    - ""
+    - "&fCambia ciclicamente tutti i colori dell’arcobaleno!"
+
+  SLIME_STEEL_HELMET:
+    name: "&a&lElmo di Lega di Slime"
+    lore:
+    - "&7&oRinforzato"
+    - ""
+    - "&a&oSensazione appiccicosa"
+  SLIME_STEEL_CHESTPLATE:
+    name: "&a&lCorazza di Lega di Slime"
+    lore:
+    - "&7&oRinforzata"
+    - ""
+    - "&a&oSensazione appiccicosa"
+  SLIME_STEEL_LEGGINGS:
+    name: "&a&lGambali di Lega di Slime"
+    lore:
+    - "&7&oRinforzati"
+    - ""
+    - "&a&oSensazione appiccicosa"
+    - ""
+    - "&9+ Velocità"
+  SLIME_STEEL_BOOTS:
+    name: "&a&lStivali di Lega di Slime"
+    lore:
+    - "&7&oRinforzati"
+    - ""
+    - "&a&oSensazione appiccicosa"
+    - ""
+    - "&9+ Salto potenziato"
+    - "&9+ Nessun danno da caduta"
+
+  FARMER_SHOES:
+    name: "&eStivali del Contadino"
+    lore:
+    - ""
+    - "&6&oTi impediscono di calpestare le coltivazioni"
+
+  BOOTS_OF_THE_STOMPER:
+    name: "&eStivali del Pestatore"
+    lore:
+    - ""
+    - "&9Tutti i danni da caduta che subisci"
+    - "&9vengono applicati a Mob/Giocatori vicini"
+    - ""
+    - "&9+ Nessun danno da caduta"
+
+  SOULBOUND_HELMET:
+    name: "&cElmo Vincolato all’Anima"
+  SOULBOUND_CHESTPLATE:
+    name: "&cCorazza Vincolata all’Anima"
+  SOULBOUND_LEGGINGS:
+    name: "&cGambali Vincolati all’Anima"
+  SOULBOUND_BOOTS:
+    name: "&cStivali Vincolati all’Anima"
+
+  BEE_HELMET:
+    name: "&e&lElmo dell’Ape"
+    lore:
+    - ""
+    - "&fBzzzzzzz"
+  BEE_WINGS:
+    name: "&e&lAli d’Ape"
+    lore:
+    - ""
+    - "&fBzzzzzzz"
+    - ""
+    - "&9Attiva la caduta lenta"
+    - "&9quando ti avvicini al suolo"
+  BEE_LEGGINGS:
+    name: "&e&lGambali dell’Ape"
+    lore:
+    - ""
+    - "&fBzzzzzzz"
+  BEE_BOOTS:
+    name: "&e&lStivali dell’Ape"
+    lore:
+    - ""
+    - "&fBzzzzzzz"
+    - ""
+    - "&9+ Salto potenziato"
+    - "&9+ Nessun danno da caduta"
+
+  ELYTRA_CAP:
+    name: "&5Cappuccio dell’Elytra"
+    lore:
+    - ""
+    - "&7Questo elmo ti proteggerà"
+    - "&7dagli schianti mentre voli con l’elytra."

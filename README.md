@@ -1,8 +1,9 @@
 # Slimefun United Italiano
 
-Fork con l'italiano impostato come lingua predefinita. La localizzazione è
-incorporata nel plugin originale e non richiede SlimefunTranslation o altri
-plugin esterni. Il selettore multilingua integrato resta disponibile.
+Fork con l'italiano impostato come lingua predefinita e la traduzione italiana
+incorporata per tutti gli oggetti Slimefun, inclusi nomi e descrizioni. Non
+richiede SlimefunTranslation o altri plugin esterni. Gli ID restano invariati e
+il selettore multilingua integrato resta disponibile per i messaggi.
 
 Progetto originale: https://github.com/Slimefun-United/Slimefun-United
 

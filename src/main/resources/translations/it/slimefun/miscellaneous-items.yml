@@ -1,0 +1,151 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Miscellaneous Items
+translations:
+  SIFTED_ORE:
+    name: "&6Minerale Setacciato"
+  WHEAT_FLOUR:
+    name: "&fFarina di Frumento"
+  STEEL_PLATE:
+    name: "&7&lPlacca d'Acciaio"
+  CHAIN:
+    name: "&bCatena"
+  HOOK:
+    name: "&bGancio"
+  STONE_CHUNK:
+    name: "&6Sassolino di Pietra"
+  SALT:
+    name: "&fSale"
+  HEAVY_CREAM:
+    name: "&fPanna Montata"
+  CHEESE:
+    name: "&fFormaggio"
+  BUTTER:
+    name: "&fBurro"
+  CRUSHED_ORE:
+    name: "&6Minerale Frantumato"
+  PULVERIZED_ORE:
+    name: "&6Minerale Polverizzato"
+  PURE_ORE_CLUSTER:
+    name: "&6Scheggia di minerale puro"
+  TINY_URANIUM:
+    conditions:
+      match-lore: true
+    name: "&cScheggie di Uranio"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_Low%"
+  SMALL_URANIUM:
+    conditions:
+      match-lore: true
+    name: "&cMattone di Uranio"
+    lore:
+    - ""
+    - "%sftrlore_Radioactive_Moderate%"
+    - "%sftrlore_HazmatSuitRequired%"
+  CLOTH:
+    name: "&bTessuto"
+  CAN:
+    conditions:
+      match-name: true
+    name: "&fBarile di Latta"
+  GOLD_24K_BLOCK:
+    name: "&fBlocco d'Oro"
+    lore:
+    - "&7(24-Carat)"
+  REINFORCED_PLATE:
+    name: "&7Placca Rinforzata"
+  DUCT_TAPE:
+    name: "&8Nastro Adesivo"
+    lore:
+    - ""
+    - "&fPuoi riparare oggetti usando questo"
+    - "&fin un Incudine Automatica"
+  ORGANIC_FOOD_WHEAT:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Grano"
+  ORGANIC_FOOD_CARROT:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Carote"
+  ORGANIC_FOOD_POTATO:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Patate"
+  ORGANIC_FOOD_SEEDS:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Semi"
+  ORGANIC_FOOD_BEETROOT:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Beta"
+  ORGANIC_FOOD_MELON:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Cocomero"
+  ORGANIC_FOOD_APPLE:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Mela"
+  ORGANIC_FOOD_SWEET_BERRIES:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Bacche Dolci"
+  ORGANIC_FOOD_KELP:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Alga Secca"
+  ORGANIC_FOOD_COCOA:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Fave di Cacao"
+  ORGANIC_FOOD_SEAGRASS:
+    name: "&aCibo in Scatola"
+    lore:
+    - "&7Contenuto: &9Erba Marina"
+  FERTILIZER_WHEAT:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Frumento"
+  FERTILIZER_CARROT:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Carote"
+  FERTILIZER_POTATO:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Patate"
+  FERTILIZER_SEEDS:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Semi"
+  FERTILIZER_BEETROOT:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Beta"
+  FERTILIZER_MELON:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Cocomero"
+  FERTILIZER_APPLE:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Mela"
+  FERTILIZER_SWEET_BERRIES:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Bacche Dolci"
+  FERTILIZER_KELP:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Alga Secca"
+  FERTILIZER_COCOA:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Fave di Cacao"
+  FERTILIZER_SEAGRASS:
+    name: "&aFertilizzante Biologico"
+    lore:
+    - "&7Contenuto: &9Erba Marina"

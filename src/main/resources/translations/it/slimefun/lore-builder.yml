@@ -1,0 +1,54 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Lore Editor
+lore:
+  HazmatSuitRequired: "&8⇨ &4Tuta Antiradioattiva richiesta!"
+  Rainbow: "&dCicla attraverso tutti i Colori dell'Arcobaleno!"
+  RightClickToUse: "&eTasto Destro &7per usare"
+  RightClickToOpen: "&eTasto Destro &7per aprire"
+  CrouchToUse: "&eAccovacciati&7 per usare"
+  Radioactive: "&a☢&7 Livello di radiazione: &r{0}"
+  Radioactivity:
+    Low: "&eBasso"
+    Moderate: "&eModerato"
+    High: "&6Alto"
+    VeryHigh: "&cMolto Alto"
+    VeryDeadly: "&4Molto Letale"
+  Speed: "&8⇨ &b⚡ &7Velocità: &b{0}x"
+  Power: "&8⇨ &e⚡ &7{0} J{1}"
+  PowerBuffer: "%sftrlore_Power_{0}_ Buffer%"
+  PowerCapacity: "%sftrlore_Power_{0}_ Capacità%"
+  PowerPerSecond: "%sftrlore_Power_{0}_/s%"
+  PowerPerTick: "%sftrlore_Power_{0}_/t%"
+  Hunger: "&7&oRipristina &b&o{0} &7&oFame"
+  Material: "&8⇨ &7Materiale: &b{0}"
+  Materials:
+    Duralumin: "Duralluminio"
+    Solder: "Stagno"
+    Billon: "Biglione"
+    Steel: "Acciaio"
+    DamascusSteel: "Acciaio Damasco"
+    ReinforcedAlloy: "Lega Rinforzata"
+    Carbonado: "Carbonato"
+  Range: "&7Raggio: &c{0} blocchi"
+  Machine:
+    Format: "{0}{1} {2}" # {0} = ColoreTier, {1} = Tier, {2} = Tipo
+    TierColor:
+      Basic: "&e"
+      Average: "&6"
+      Medium: "&a"
+      Good: "&2"
+      Advanced: "&6"
+      EndGame: "&4"
+    Tier:
+      Basic: "Base"
+      Average: "Medio"
+      Medium: "Intermedio"
+      Good: "Buono"
+      Advanced: "Avanzato"
+      EndGame: "EndGame"
+    Type:
+      Capacitor: "Condensatore"
+      Generator: "Generatore"
+      Machine: "Macchina"
+  MultiTool: "&eShift + Click Destro&7 per cambiare modalità"

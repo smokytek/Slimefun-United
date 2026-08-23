@@ -1,0 +1,125 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Macchine basate su GPS
+translations:
+  GPS_TRANSMITTER:
+    conditions:
+      match-name: true
+    name: "&bTrasmettitore GPS"
+    lore:
+    - ""
+    - "%sftrlore_PowerBuffer_16%"
+    - "%sftrlore_PowerPerSecond_2%"
+  GPS_TRANSMITTER_2:
+    name: "&cTrasmettitore GPS Avanzato"
+    lore:
+    - ""
+    - "%sftrlore_PowerBuffer_64%"
+    - "%sftrlore_PowerPerSecond_6%"
+  GPS_TRANSMITTER_3:
+    name: "&4Trasmettitore GPS al Carbonado"
+    lore:
+    - ""
+    - "%sftrlore_PowerBuffer_256%"
+    - "%sftrlore_PowerPerSecond_22%"
+  GPS_TRANSMITTER_4:
+    name: "&eTrasmettitore GPS Energizzato"
+    lore:
+    - ""
+    - "%sftrlore_PowerBuffer_1024%"
+    - "%sftrlore_PowerPerSecond_92%"
+  GPS_CONTROL_PANEL:
+    name: "&bPannello di Controllo GPS"
+    lore:
+    - ""
+    - "&fPermette di monitorare i tuoi Satelliti"
+    - "&fe gestire i tuoi Waypoint"
+  GPS_MARKER_TOOL:
+    name: "&bStrumento Segnalatore GPS"
+    lore:
+    - ""
+    - "&fPermette di impostare un Waypoint"
+    - "&fnella posizione in cui lo piazzi"
+  GPS_EMERGENCY_TRANSMITTER:
+    name: "&cTrasmettitore GPS di Emergenza"
+    lore:
+    - ""
+    - "&fTenerlo nell'Inventario"
+    - "&fimposta automaticamente un Waypoint"
+    - "&fnella tua posizione quando muori."
+  GPS_GEO_SCANNER:
+    name: "&bGeo-Scanner GPS"
+    lore:
+    - ""
+    - "&fScansiona un Chunk alla ricerca di Risorse naturali"
+    - "&fcome il &8Petrolio"
+  PORTABLE_GEO_SCANNER:
+    name: "&bGeo-Scanner GPS Portatile"
+    lore:
+    - ""
+    - "&fScansiona un Chunk alla ricerca di Risorse naturali"
+    - ""
+    - "&eTasto Destro&7 per scansionare"
+  OIL_PUMP:
+    name: "&4Pompa del Petrolio"
+    lore:
+    - ""
+    - "&7Pompa il Petrolio e lo raccoglie nei Secchi"
+    - ""
+    - "&c&l! &cAssicurati di Geo-Scansionare prima il Chunk"
+  GEO_MINER:
+    name: "&6Minatore GEO"
+    lore:
+    - ""
+    - "&eEstrae risorse dal chunk"
+    - "&eQueste Risorse non possono essere estratte con un piccone"
+    - ""
+    - "%sftrlore_Machine_Advanced_Machine%"
+    - "%sftrlore_Speed_1%"
+    - "%sftrlore_PowerPerSecond_48%"
+    - ""
+    - "&c&l! &cAssicurati di Geo-Scansionare prima il Chunk"
+  GPS_TELEPORTER_PYLON:
+    name: "&5Pilone Teletrasportatore GPS"
+    lore:
+    - ""
+    - "&7Componente del Teletrasportatore"
+  GPS_TELEPORTATION_MATRIX:
+    name: "&bMatrice Teletrasportatrice GPS"
+    lore:
+    - ""
+    - "&fQuesto è il Componente Principale del tuo Teletrasportatore"
+    - "&fQuesta Matrice permette ai Giocatori di scegliere tra tutti"
+    - "&fi Waypoint creati dal Giocatore che ha posizionato"
+    - "&fquesto Dispositivo."
+  PORTABLE_TELEPORTER:
+    name: "&bTeletrasportatore Portatile"
+    lore-overrides:
+      2: "&fQuesto dispositivo ti permette di teletrasportarti"
+      3: "&fai tuoi waypoint da qualsiasi luogo"
+      7: "%sftrlore_RightClickToUse%"
+  GPS_ACTIVATION_DEVICE_SHARED:
+    name: "&fDispositivo di Attivazione GPS &3(Condiviso)"
+    lore:
+    - ""
+    - "&fPosiziona questo su una Matrice di Teletrasporto"
+    - "&fe calpesta questa Piastra per avviare"
+    - "&fil Processo di Teletrasporto"
+  GPS_ACTIVATION_DEVICE_PERSONAL:
+    name: "&fDispositivo di Attivazione GPS &a(Personale)"
+    lore:
+    - ""
+    - "&fPosiziona questo su una Matrice di Teletrasporto"
+    - "&fe calpesta questa Piastra per avviare"
+    - "&fil Processo di Teletrasporto"
+    - ""
+    - "&fQuesta Versione permette solo alla Persona che"
+    - "&fha posizionato questo Dispositivo di utilizzarlo"
+  ELEVATOR_PLATE:
+    name: "&bPiastra Ascensore"
+    lore:
+    - ""
+    - "&fPosiziona una Piastra Ascensore ad ogni piano"
+    - "&fe potrai teletrasportarti tra di essi."
+    - ""
+    - "&eTasto Destro su questo Blocco &7per rinominarlo"

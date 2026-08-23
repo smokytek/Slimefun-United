@@ -1,0 +1,117 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Magical Items
+translations:
+  MAGIC_LUMP_1:
+    name: "&6Pepita Magica &7- &eI"
+    lore:
+    - ""
+    - "&c&oTier: I"
+  MAGIC_LUMP_2:
+    name: "&6Pepita Magica &7- &eII"
+    lore:
+    - ""
+    - "&c&oTier: II"
+  MAGIC_LUMP_3:
+    name: "&6Pepita Magica &7- &eIII"
+    lore:
+    - ""
+    - "&c&oTier: III"
+  ENDER_LUMP_1:
+    name: "&5Pepita dell'End &7- &eI"
+    lore:
+    - ""
+    - "&c&oTier: I"
+  ENDER_LUMP_2:
+    name: "&5Pepita dell'End &7- &eII"
+    lore:
+    - ""
+    - "&c&oTier: II"
+  ENDER_LUMP_3:
+    name: "&5Pepita dell'End &7- &eIII"
+    lore:
+    - ""
+    - "&c&oTier: III"
+  MAGICAL_BOOK_COVER:
+    name: "&6Copertina del Libro Magica"
+    lore:
+    - ""
+    - "&a&oUsata per vari libri magici"
+  MAGICAL_GLASS:
+    name: "&6Vetro Magico"
+    lore:
+    - ""
+    - "&a&oUsato per vari gadget magici"
+  LAVA_CRYSTAL:
+    name: "&4Cristallo di Lava"
+  COMMON_TALISMAN:
+    conditions:
+      match-name: true
+    name: "&6Talismano Comune"
+  NECROTIC_SKULL:
+    name: "&cTeschio della Morte"
+  ESSENCE_OF_AFTERLIFE:
+    name: "&4Essenza dell’Aldilà"
+  SYNTHETIC_SHULKER_SHELL:
+    name: "&dGuscio di Shulker Sintetico"
+    lore:
+    - ""
+    - "&fQuesto oggetto può essere usato in un"
+    - "&fbanco da lavoro per creare uno Shulker"
+  BROKEN_SPAWNER:
+    name: "&cSpawner Rotto"
+    lore-overrides:
+      3: "&cE' crepato, deve essere riparato in un Altare Antico"
+  BLANK_RUNE:
+    name: "&8Runa Vuota"
+  ANCIENT_RUNE_AIR:
+    name: "&7Runa Antica&8&l[&b&lAria&8&l]"
+  ANCIENT_RUNE_EARTH:
+    name: "&7Runa Antica&8&l[&c&lTerra&8&l]"
+  ANCIENT_RUNE_FIRE:
+    name: "&7Runa Antica&8&l[&4&lFuoco&8&l]"
+  ANCIENT_RUNE_WATER:
+    name: "&7Runa Antica&8&l[&1&lAcqua&8&l]"
+  ANCIENT_RUNE_ENDER:
+    conditions:
+      match-name: true
+    name: "&7Runa Antica&8&l[&5&lEnder&8&l]"
+  ANCIENT_RUNE_LIGHTNING:
+    name: "&7Runa Antica&8&l[&e&lFulmine&8&l]"
+  ANCIENT_RUNE_RAINBOW:
+    name: "&7Runa Antica&8&l[&d&lArcobaleno&8&l]"
+  ANCIENT_RUNE_SOULBOUND:
+    name: "&7Runa Antica&8&l[&5&lAnima&8&l]"
+    lore:
+    - "&eDroppa questa runa su un oggetto a terra per"
+    - "&5legare &equell'oggetto alla tua anima."
+    - ""
+    - "&eTi consiglio di utilizzarlo solo"
+    - "&esu oggetti &6importanti &e."
+    - ""
+    - "&eGli oggetti legati alla tua anima non verranno persi alla morte."
+  ANCIENT_RUNE_ENCHANTMENT:
+    name: "&7Runa Antica&8&l[&6&lIncantamento&8&l]"
+    lore:
+    - "&eDroppa questa runa su un oggetto a terra per"
+    - "&6incantare &equell'oggetto con un incantesimo casuale."
+  ANCIENT_RUNE_VILLAGERS:
+    name: "&7Runa Antica&8&l[&4&lVillagers&8&l]"
+    lore:
+    - "&eClick destro su un Villager per resettare"
+    - "&eil loro lavoro attuale e gli scambi."
+    - "&eIl villico inizierà a cercare"
+    - "&eun nuovo lavoro dopo"
+    - "&eun po di tempo."
+  STRANGE_NETHER_GOO:
+    name: "&5Melma del Nether"
+    lore:
+    - ""
+    - "&fUna strana materia biologica che"
+    - "&fpuò essere ottenuta"
+    - "&fscambiando con i Piglins"
+  RAINBOW_LEATHER:
+    name: "&dCuoio Arcobaleno"
+    lore:
+    - ""
+    - "&fPuò essere usato per creare armature arcobaleno"

@@ -1,0 +1,218 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Macchine Base Slimefun
+translations:
+  OUTPUT_CHEST:
+    name: "&4Cassa di Output"
+    lore:
+    - ""
+    - "&c&oUna macchina base tenterà di mettere"
+    - "&c&ooggetti in questa cassa se è posizionata"
+    - "&c&oadiacente al distributore."
+  ENHANCED_CRAFTING_TABLE:
+    conditions:
+      match-name: true
+    name: "&eTavolo da Lavoro Potenziato"
+    lore:
+    - ""
+    - "&aUn normale Tavolo da Lavoro non riesce"
+    - "&aa gestire questa enorme quantità di Energia..."
+  GRIND_STONE:
+    name: "&bMola"
+    lore:
+    - ""
+    - "&aMacinazione oggetti in altri oggetti"
+  ARMOR_FORGE:
+    name: "&6Fucina dell'Armatura"
+    lore:
+    - ""
+    - "&aTi dà la possibilità di creare armature potenti"
+  ORE_CRUSHER:
+    name: "&bFrantumatrice di Minerali"
+    lore:
+    - ""
+    - "&aFrantuma i minerali per raddoppiarli"
+  COMPRESSOR:
+    name: "&bCompressore"
+    lore:
+    - ""
+    - "&aComprime oggetti"
+  MAKESHIFT_SMELTERY:
+    name: "&eFonderia di Fortuna"
+    lore:
+    - ""
+    - "&fVersione improvvisata della Fonderia"
+    - "&fche ti permette solo di"
+    - "&ffondere polveri in lingotti"
+  SMELTERY:
+    name: "&6Fonderia"
+    lore:
+    - ""
+    - "&fUn forno ad alta temperatura"
+    - "&fche ti permette di fondere polveri"
+    - "&fin lingotti e creare leghe."
+  IGNITION_CHAMBER:
+    name: "&4Camera di Accensione Automatica"
+    lore:
+    - ""
+    - "&fImpedisce alla Fonderia di consumare il fuoco."
+    - "&fRiempila di \"Acciarino\" "
+    - "&fe posizionala adiacente al distributore della Fonderia"
+  PRESSURE_CHAMBER:
+    name: "&bCamera di Pressione"
+    lore:
+    - ""
+    - "&aComprime gli oggetti ulteriormente"
+  MAGIC_WORKBENCH:
+    name: "&6Banco da Lavoro Magico"
+    lore:
+    - ""
+    - "&dInfonde gli oggetti con Energia magica"
+  ORE_WASHER:
+    name: "&6Lavatrice di Minerali"
+    lore:
+    - ""
+    - "&aLava il Minerale Setacciato per filtrare i minerali"
+    - "&ae ti fornisce piccoli Pezzi di Pietra"
+  TABLE_SAW:
+    name: "&6Sega da Banco"
+    lore:
+    - ""
+    - "&aTi permette di ottenere 8 assi da 1 Tronco"
+    - "&a(Funziona con tutti i tipi di tronco)"
+  COMPOSTER:
+    name: "&aCompostiera"
+    lore:
+    - ""
+    - "&aPuò convertire vari Materiali nel tempo..."
+  AUTOMATED_PANNING_MACHINE:
+    name: "&eMacchina di Vagliatura Automatica"
+    lore:
+    - ""
+    - "&fVersione MultiBlock della Padella d'Oro"
+    - "&fe della Padella d'Oro del Nether combinati in un'unica macchina."
+  INDUSTRIAL_MINER:
+    name: "&bMinatore Industriale"
+    lore:
+    - ""
+    - "&fQuesto Multiblock minerà qualsiasi Minerale"
+    - "&fin un'area 7x7 sottostante."
+    - "&fMetti carbone o simili nella sua cassa"
+    - "&fper alimentare questa macchina."
+  ADVANCED_INDUSTRIAL_MINER:
+    name: "&cMinatore Industriale Avanzato"
+    lore:
+    - ""
+    - "&fQuesto Multiblock minerà qualsiasi Minerale"
+    - "&fin un'area 11x11 sottostante."
+    - "&fMetti un secchio di carburante o lava nella"
+    - "&fsua cassa per alimentare questa macchina."
+    - ""
+    - "&a+ Tocco Serico"
+  CRUCIBLE:
+    name: "&cCrogiolo"
+    lore:
+    - ""
+    - "&aUsato per fondere oggetti in Liquidi"
+  JUICER:
+    name: "&aCentrifuga"
+    lore:
+    - ""
+    - "&aTi permette di creare deliziosi Succhi"
+  ENHANCED_FURNACE:
+    name: "&7Fornace Potenziata - &eI"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e1x"
+    - "&7Efficienza del carburante: &e1x"
+    - "&7Moltiplicatore fortuna: &e1x"
+  ENHANCED_FURNACE_2:
+    name: "&7Fornace Potenziata - &eII"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e2x"
+    - "&7Efficienza del carburante: &e1x"
+    - "&7Moltiplicatore fortuna: &e1x"
+  ENHANCED_FURNACE_3:
+    name: "&7Fornace Potenziata - &eIII"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e2x"
+    - "&7Efficienza del carburante: &e2x"
+    - "&7Moltiplicatore fortuna: &e1x"
+  ENHANCED_FURNACE_4:
+    name: "&7Fornace Potenziata - &eIV"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e3x"
+    - "&7Efficienza del carburante: &e2x"
+    - "&7Moltiplicatore fortuna: &e1x"
+  ENHANCED_FURNACE_5:
+    name: "&7Fornace Potenziata - &eV"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e3x"
+    - "&7Efficienza del carburante: &e2x"
+    - "&7Moltiplicatore fortuna: &e2x"
+  ENHANCED_FURNACE_6:
+    name: "&7Fornace Potenziata - &eVI"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e3x"
+    - "&7Efficienza del carburante: &e3x"
+    - "&7Moltiplicatore fortuna: &e2x"
+  ENHANCED_FURNACE_7:
+    name: "&7Fornace Potenziata - &eVII"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e4x"
+    - "&7Efficienza del carburante: &e3x"
+    - "&7Moltiplicatore fortuna: &e2x"
+  ENHANCED_FURNACE_8:
+    name: "&7Fornace Potenziata - &eVIII"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e4x"
+    - "&7Efficienza del carburante: &e4x"
+    - "&7Moltiplicatore fortuna: &e2x"
+  ENHANCED_FURNACE_9:
+    name: "&7Fornace Potenziata - &eIX"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e5x"
+    - "&7Efficienza del carburante: &e4x"
+    - "&7Moltiplicatore fortuna: &e2x"
+  ENHANCED_FURNACE_10:
+    name: "&7Fornace Potenziata - &eX"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e5x"
+    - "&7Efficienza del carburante: &e5x"
+    - "&7Moltiplicatore fortuna: &e2x"
+  ENHANCED_FURNACE_11:
+    name: "&7Fornace Potenziata - &eXI"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e5x"
+    - "&7Efficienza del carburante: &e5x"
+    - "&7Moltiplicatore fortuna: &e3x"
+  REINFORCED_FURNACE:
+    name: "&7Fornace Rinforzata"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e10x"
+    - "&7Efficienza del carburante: &e10x"
+    - "&7Moltiplicatore fortuna: &e3x"
+  CARBONADO_EDGED_FURNACE:
+    name: "&7Fornace con Bordi di Carbonado"
+    lore:
+    - ""
+    - "&7Velocità di elaborazione: &e20x"
+    - "&7Efficienza del carburante: &e10x"
+    - "&7Moltiplicatore fortuna: &e3x"
+  BLOCK_PLACER:
+    name: "&aPosizionatore di Blocchi"
+    lore:
+    - ""
+    - "&fTutti i Blocchi in questo Distributore"
+    - "&fverranno piazzati automaticamente"

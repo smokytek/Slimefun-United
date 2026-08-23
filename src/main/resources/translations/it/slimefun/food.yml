@@ -1,0 +1,93 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Cibo
+translations:
+  FORTUNE_COOKIE:
+    conditions:
+      match-name: true
+    name: "&6Biscotto della Fortuna"
+    lore:
+    - ""
+    - "&a&oTi dice cose sul tuo Futuro :o"
+  DIET_COOKIE:
+    name: "&6Biscotto Dietetico"
+    lore:
+    - ""
+    - "&aUn biscotto molto &a&oleggero&a."
+  BEEF_JERKY:
+    name: "&6Carne Secca di Manzo"
+    lore:
+    - ""
+    - "&fSazia molto!"
+  PORK_JERKY:
+    name: "&6Carne Secca di Maiale"
+    lore:
+    - ""
+    - "&fSazia molto!"
+  CHICKEN_JERKY:
+    name: "&6Carne Secca di Pollo"
+    lore:
+    - ""
+    - "&fSazia molto!"
+  MUTTON_JERKY:
+    name: "&6Carne Secca di Montone"
+    lore:
+    - ""
+    - "&fSazia molto!"
+  RABBIT_JERKY:
+    name: "&6Carne Secca di Coniglio"
+    lore:
+    - ""
+    - "&fSazia molto!"
+  FISH_JERKY:
+    name: "&6Pesce Secco"
+    lore:
+    - ""
+    - "&fSazia molto!"
+  KELP_COOKIE:
+    name: "&2Biscotto alle Alghe"
+    lore:
+    - ""
+    - "&fSazia molto!"
+  MAGIC_SUGAR:
+    name: "&6Zucchero Magico"
+    lore:
+    - ""
+    - "&a&oDirettaente dalla colombia!"
+  MONSTER_JERKY:
+    name: "&6Carne Secca di Mostro"
+    lore:
+    - ""
+    - "&a&oTi fa passare anche la fame"
+  APPLE_JUICE:
+    name: "&cSucco di Mela"
+    lore:
+    - ""
+    - "%sftrlore_Hunger_3%"
+  CARROT_JUICE:
+    name: "&6Succo di Carota"
+    lore:
+    - ""
+    - "%sftrlore_Hunger_3%"
+  MELON_JUICE:
+    name: "&cSucco di Anguria"
+    lore:
+    - ""
+    - "%sftrlore_Hunger_3%"
+  PUMPKIN_JUICE:
+    name: "&6Succo di Zucca"
+    lore:
+    - ""
+    - "%sftrlore_Hunger_3%"
+  SWEET_BERRY_JUICE:
+    name: "&cSucco di Bacche Dolci"
+    lore:
+    - ""
+    - "%sftrlore_Hunger_3%"
+  GOLDEN_APPLE_JUICE:
+    name: "&bSucco di Mela Dorata"
+  GLOW_BERRY_JUICE:
+    name: "&6Succo di Bacche Luminose"
+    lore:
+    - ""
+    - "%sftrlore_Hunger_3%"

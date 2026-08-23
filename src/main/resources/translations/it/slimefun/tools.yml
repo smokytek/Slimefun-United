@@ -1,0 +1,83 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Tools
+translations:
+  GOLD_PAN:
+    name: "&6Setaccio di Pietra"
+    lore:
+    - ""
+    - "&eClick Destro&7 per setacciare le risorse"
+    - "&7dalla ghiaia"
+  NETHER_GOLD_PAN:
+    name: "&4Setaccio del Nether"
+    lore:
+    - ""
+    - "&eClick Destro&7 per raccogliere le risorse"
+    - "&7dalla sabbia dell'anima"
+  GRAPPLING_HOOK:
+    name: "&6Rampino"
+    lore:
+    - ""
+    - "%sftrlore_RightClickToUse%"
+  SMELTERS_PICKAXE:
+    conditions:
+      match-name: true
+    name: "&6Piccone AutoSmelter"
+    lore:
+    - "&c&lFonde le risorse raccolte"
+    - ""
+    - "&9Funziona anche con Fortuna"
+  LUMBER_AXE:
+    name: "&6Ascia del Boscaiolo"
+    lore:
+    - "&a&oAbbatte l'intero albero..."
+  PICKAXE_OF_CONTAINMENT:
+    name: "&cPiccone del Contenimento"
+    lore:
+    - ""
+    - "&9Può minare e raccoglere Spawner"
+  EXPLOSIVE_PICKAXE:
+    name: "&ePiccone Esplosivo"
+    lore:
+    - ""
+    - "&fTi permette di minare un bel po'"
+    - "&fdi blocchi alla volta..."
+    - ""
+    - "&9Funziona anche con Fortuna"
+  EXPLOSIVE_SHOVEL:
+    name: "&ePala Esplosiva"
+    lore:
+    - ""
+    - "&fTi permette di scavare un bel po'"
+    - "&fdi blocchi alla volta..."
+  PICKAXE_OF_THE_SEEKER:
+    name: "&aPiccone del Cercatore"
+    lore:
+    - "&fTi punterà sempre al minerale più vicino..."
+    - "&fma potrebbe danneggiarsi più velocemente"
+    - ""
+    - "&7&eClick Destro&7 per essere puntati verso il minerale più vicino"
+  COBALT_PICKAXE:
+    name: "&9Piccone di Cobalto"
+  PICKAXE_OF_VEIN_MINING:
+    name: "&ePiccone Vein Mining"
+    lore:
+    - ""
+    - "&fQuesto piccone ti permette di minare"
+    - "&fintere vene di minerali alla volta"
+  CLIMBING_PICK:
+    name: "&bPiccozza da Arrampicata"
+    lore:
+    - ""
+    - "&fTi permette di arrampicarti su determinati blocchi"
+    - "&fusando click destro."
+    - "&fEnchantalo con Efficienza per arrampicarti"
+    - "&fancora più velocemente!"
+  SOULBOUND_PICKAXE:
+    name: "&cPiccone dell'Anima"
+  SOULBOUND_AXE:
+    name: "&cAscia dell'Anima"
+  SOULBOUND_SHOVEL:
+    name: "&cPala dell'Anima"
+  SOULBOUND_HOE:
+    name: "&cZappa dell'Anima"

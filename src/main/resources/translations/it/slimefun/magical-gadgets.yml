@@ -1,0 +1,178 @@
+name: Slimefun Magical Gadgets
+translations:
+  ENDER_BACKPACK:
+    name: "&6Zaino dell’End"
+    lore:
+    - "&a&oUna Ender Chest portatile"
+    - ""
+    - "%sftrlore_RightClickToOpen%"
+
+  MAGIC_EYE_OF_ENDER:
+    name: "&6&lOcchio dell’End Magico"
+    lore:
+    - "&4&lRichiede l’armatura Ender completa"
+    - ""
+    - "&eClick Destro &7per lanciare una Ender Pearl"
+
+  STAFF_ELEMENTAL:
+    name: "&6Bastone Elementale"
+
+  STAFF_ELEMENTAL_WIND:
+    name: "&6Bastone Elementale &7- &b&oVento"
+    lore:
+    - ""
+    - "&7Elemento: &b&oVento"
+    - ""
+    - "&eClick Destro &7per scagliarti in avanti"
+
+  STAFF_ELEMENTAL_WATER:
+    name: "&6Bastone Elementale &7- &1&oAcqua"
+    lore:
+    - ""
+    - "&7Elemento: &1&oAcqua"
+    - ""
+    - "&eClick Destro &7per estingurti"
+
+  STAFF_ELEMENTAL_FIRE:
+    name: "&6Bastone Elementale &7- &c&oFuoco"
+    lore:
+    - ""
+    - "&7Elemento: &c&oFuoco"
+
+  STAFF_ELEMENTAL_STORM:
+    name: "&6Bastone Elementale &7- &8&oTempesta"
+    lore-overrides:
+      2: "&7Elemento: &8&oTempesta"
+      4: "&eClick Destro &7per evocare un fulmine"
+
+  MAGICAL_ZOMBIE_PILLS:
+    name: "&6Pillole Anti-Zombificazione"
+    lore:
+    - "&eClick Destro &7su un Villager Zombificato"
+    - "&eoppure &7su un Piglin Zombificato per"
+    - "&7curarlo istantaneamente dalla maledizione"
+
+  INFUSED_MAGNET:
+    name: "&aMagnete Infuso"
+    lore:
+    - ""
+    - "&fMagneti infusi magicamente"
+    - "&fattraggono gli oggetti vicini"
+    - "&ffinchè si trovano da qualche parte"
+    - "&fnella tua inventario"
+    - ""
+    - "&7Tieni premuto &eShift &7per raccogliere gli oggetti vicini"
+
+  BOUND_BACKPACK:
+    name: "&cZaino Vincolato all’Anima"
+    lore-overrides:
+      2: "&7Dimensione: &e36"
+      5: "%sftrlore_RightClickToOpen%"
+
+  REINFORCED_SPAWNER:
+    name: "&bSpawner Rinforzato"
+
+  SCROLL_OF_DIMENSIONAL_TELEPOSITION:
+    name: "&6Pergamena di Teletrasporto del SottoSopra"
+    lore:
+    - ""
+    - "&cQuesta pergamena è in grado di creare"
+    - "&cun buco nero temporaneo che risucchia"
+    - "&cle entità vicine e le invia"
+    - "&cin un’altra dimensione dove"
+    - "&ctutto è capovolto"
+    - ""
+    - "&fIn altre parole: ruota le entità di 180 gradi"
+
+  TOME_OF_KNOWLEDGE_SHARING:
+    name: "&6Tomo della Condivisione del Sapere"
+    lore-overrides:
+      3: "&eClick Destro&7 per reclamare questo Tomo"
+      6: "&eClick Destro&7 per ottenere tutte le ricerche"
+      7: "&7del proprietario precedente"
+
+  FLASK_OF_KNOWLEDGE:
+    name: "&cFiala della Conoscenza"
+    lore:
+    - ""
+    - "&fTi permette di conservare"
+    - "&fparte della tua esperienza"
+    - "&fin una bottiglia"
+    - "&7Costo: &a1 Livello"
+
+  FILLED_FLASK_OF_KNOWLEDGE:
+    name: "&aFiala della Conoscenza"
+
+  ANCIENT_PEDESTAL:
+    name: "&dPiedistallo Antico"
+    lore:
+    - ""
+    - "&5Parte dell’Altare Antico"
+
+  ANCIENT_ALTAR:
+    name: "&dAltare Antico"
+    lore:
+    - ""
+    - "&5Altare multi-blocco per"
+    - "&5processi di crafting magici"
+
+  INFERNAL_BONEMEAL:
+    name: "&4Farina d’Ossa Infernale"
+    lore:
+    - ""
+    - "&cAccelera la crescita"
+    - "&canche delle Verruche del Nether"
+
+  ELYTRA_SCALE:
+    name: "&bScaglia di Elytra"
+
+  INFUSED_ELYTRA:
+    conditions:
+      match-name: true
+    name: "&5Elytra Infusa"
+
+  SOULBOUND_ELYTRA:
+    name: "&cElytra Vincolata all’Anima"
+
+  RAINBOW_WOOL:
+    name: "&5Lana Arcobaleno"
+    lore:
+    - ""
+    - "%sftrlore_Rainbow%"
+
+  RAINBOW_GLASS:
+    name: "&5Vetro Arcobaleno"
+    lore:
+    - ""
+    - "%sftrlore_Rainbow%"
+
+  RAINBOW_GLASS_PANE:
+    name: "&5Pannello di Vetro Arcobaleno"
+    lore:
+    - ""
+    - "%sftrlore_Rainbow%"
+
+  RAINBOW_CLAY:
+    name: "&5Argilla Arcobaleno"
+    lore:
+    - ""
+    - "%sftrlore_Rainbow%"
+
+  RAINBOW_CONCRETE:
+    name: "&5Cemento Arcobaleno"
+    lore:
+    - ""
+    - "%sftrlore_Rainbow%"
+
+  RAINBOW_GLAZED_TERRACOTTA:
+    name: "&5Terracotta Smaltata Arcobaleno"
+    lore:
+    - ""
+    - "%sftrlore_Rainbow%"
+
+  INFUSED_HOPPER:
+    name: "&5Tramoggia Infusa"
+    lore:
+    - ""
+    - "&fRaccoglie automaticamente gli oggetti vicini"
+    - "&fin un raggio di 7x7x7 quando piazzata."

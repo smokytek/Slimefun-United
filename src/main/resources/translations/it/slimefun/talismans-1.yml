@@ -1,0 +1,143 @@
+## These files are used by Crowdin to translate them into other languages, and will be provided by default.
+
+name: Slimefun Talismani (Tier I)
+translations:
+  ANVIL_TALISMAN:
+    name: "&aTalismano dell'Incudine"
+    lore:
+    - ""
+    - "&fOgni Talismano può proteggere"
+    - "&f1 attrezzo dalla rottura,"
+    - "&fma verrà consumato"
+    - ""
+    - "&4&lATTENZIONE:"
+    - "&4Questo Talismano non funziona su"
+    - "&4Attrezzi troppo potenti a causa"
+    - "&4della loro complessità"
+  MINER_TALISMAN:
+    name: "&aTalismano del Minatore"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario hai il"
+    - "&f20% di probabilità di raddoppiare"
+    - "&fil numero di minerali minati"
+  FARMER_TALISMAN:
+    name: "&aTalismano dell' Agricoltore"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario hai il"
+    - "&f20% di probabilità di raddoppiare"
+    - "&fil numero di colture raccolte"
+  HUNTER_TALISMAN:
+    name: "&aTalismano del Cacciatore"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario hai il"
+    - "&f20% di probabilità di raddoppiare"
+    - "&fil numero di drop ottenuti uccidendo mostri"
+  LAVA_TALISMAN:
+    name: "&aTalismano del Pirobata"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnel tuo inventario ti"
+    - "&fdarà Resistenza al Fuoco"
+    - "&fnon appena toccherai la lava"
+    - "&fma verrà consumato"
+  WATER_TALISMAN:
+    name: "&aTalismano del Nuotatore"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà la capacità di respirare sott'acqua"
+    - "&fnon appena inizierai a soffocare"
+    - "&fma verrà consumato"
+  ANGEL_TALISMAN:
+    name: "&aTalismano dell'Angelo"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario hai il"
+    - "&f75% di probabilità di prevenire"
+    - "&fil danno da Caduta"
+  FIRE_TALISMAN:
+    name: "&aTalismano del Pompiere"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà Resistenza al Fuoco"
+    - "&fnon appena toccherai il fuoco"
+    - "&fma verrà consumato"
+  MAGICIAN_TALISMAN:
+    name: "&aTalismano del Mago"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà un Bonus di Fortuna del 80% durante l'incantamento"
+    - "&fA volte otterrai un Incantamento Extra"
+  TRAVELLER_TALISMAN:
+    name: "&aTalismano del Viaggiatore"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà una possibilità del 60% di ottenere"
+    - "&fun Buff di Velocità quando inizi a correre"
+  WARRIOR_TALISMAN:
+    name: "&aTalismano del Guerriero"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà Forza III ogni"
+    - "&fvolta che vieni colpito/a"
+    - "&fma verrà consumato"
+  KNIGHT_TALISMAN:
+    name: "&aTalismano del Cavaliere"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà una possibilità del 30% di ottenere 5 secondi di Rigenerazione"
+    - "&fogni volta che vieni colpito/a"
+    - "&fma verrà consumato"
+  CAVEMAN_TALISMAN:
+    name: "&aTalismano del Cavernicolo"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti darà"
+    - "&funa possibilità del 50% di ottenere"
+    - "&fHaste quando scavi un minerale"
+  WISE_TALISMAN:
+    name: "&aTalismano della Saggezza"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà una possibilità del 20% di raddoppiare"
+    - "&fl'esperienza ottenuta"
+  WHIRLWIND_TALISMAN:
+    name: "&aTalismano del Tornado"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario rifletterà"
+    - "&fil 60% di freccie o proiettili lanciati contro di te"
+    - "&e&oSolo un tridente lanciato può"
+    - "&e&obypassare questo Talismano"
+  WIZARD_TALISMAN:
+    name: "&aTalismano del Mago"
+    lore:
+    - ""
+    - "&fAvendo questo Talismano"
+    - "&fnell'inventario ti"
+    - "&fdarà la possibilità di ottenere Fortuna Livello 4/5"
+    - "&fma anche ha una possibilità di ridurre il"
+    - "&flivello di alcuni Incantesimi sul tuo Oggetto"
