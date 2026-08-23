@@ -8,6 +8,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,6 +20,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 /** Applica a tutti gli oggetti Slimefun i file YAML italiani modificabili. */
 final class ItalianItemTranslations {
+
+    private static final Field ITEM_STACK_TEMPLATE = itemStackTemplateField();
 
     private static final String[] FILES = {
         "armor.yml",
@@ -55,7 +58,7 @@ final class ItalianItemTranslations {
         int applied = 0;
         for (Map.Entry<String, Translation> entry : translations.entrySet()) {
             SlimefunItem sfItem = SlimefunItem.getById(entry.getKey());
-            if (sfItem != null && translate(sfItem.getItem(), entry.getValue())) applied++;
+            if (sfItem != null && translate(sfItem, entry.getValue())) applied++;
         }
         plugin.getLogger().info("Traduzione italiana configurabile: " + applied + " oggetti Slimefun tradotti.");
     }
@@ -95,8 +98,14 @@ final class ItalianItemTranslations {
         return value;
     }
 
-    private static boolean translate(ItemStack item, Translation translation) {
-        if (item == null || translation.name == null) return false;
+    private static boolean translate(SlimefunItem slimefunItem, Translation translation) {
+        if (translation.name == null) return false;
+        ItemStack item;
+        try {
+            item = (ItemStack) ITEM_STACK_TEMPLATE.get(slimefunItem);
+        } catch (IllegalAccessException ex) {
+            return false;
+        }
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return false;
         meta.setDisplayName(ChatColors.color(translation.name));
@@ -107,6 +116,16 @@ final class ItalianItemTranslations {
         }
         item.setItemMeta(meta);
         return true;
+    }
+
+    private static Field itemStackTemplateField() {
+        try {
+            Field field = SlimefunItem.class.getDeclaredField("itemStackTemplate");
+            field.setAccessible(true);
+            return field;
+        } catch (ReflectiveOperationException ex) {
+            throw new ExceptionInInitializerError(ex);
+        }
     }
 
     private static final class Translation {
