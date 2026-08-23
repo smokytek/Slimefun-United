@@ -3,6 +3,8 @@ package io.github.thebusybiscuit.slimefun4.implementation;
 import io.github.bakedlibs.dough.common.ChatColors;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -15,7 +17,7 @@ import java.util.logging.Level;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-/** Applica a tutti gli oggetti Slimefun la traduzione italiana incorporata. */
+/** Applica a tutti gli oggetti Slimefun i file YAML italiani modificabili. */
 final class ItalianItemTranslations {
 
     private static final String[] FILES = {
@@ -55,16 +57,17 @@ final class ItalianItemTranslations {
             SlimefunItem sfItem = SlimefunItem.getById(entry.getKey());
             if (sfItem != null && translate(sfItem.getItem(), entry.getValue())) applied++;
         }
-        plugin.getLogger().info("Traduzione italiana incorporata: " + applied + " oggetti Slimefun tradotti.");
+        plugin.getLogger().info("Traduzione italiana configurabile: " + applied + " oggetti Slimefun tradotti.");
     }
 
     private static void load(Slimefun plugin, String file, Map<String, Translation> translations) {
-        String path = "/translations/it/slimefun/" + file;
-        try (InputStream stream = ItalianItemTranslations.class.getResourceAsStream(path)) {
-            if (stream == null) {
-                plugin.getLogger().warning("File di traduzione mancante: " + path);
-                return;
-            }
+        String resourcePath = "translations/it/slimefun/" + file;
+        File externalFile = new File(plugin.getDataFolder(), resourcePath);
+        if (!externalFile.exists()) {
+            plugin.saveResource(resourcePath, false);
+        }
+
+        try (InputStream stream = new FileInputStream(externalFile)) {
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
                 Translation translation = null;
                 String line;
@@ -80,7 +83,7 @@ final class ItalianItemTranslations {
                 }
             }
         } catch (IOException ex) {
-            plugin.getLogger().log(Level.SEVERE, "Impossibile leggere " + file, ex);
+            plugin.getLogger().log(Level.SEVERE, "Impossibile leggere la traduzione configurabile " + externalFile, ex);
         }
     }
 

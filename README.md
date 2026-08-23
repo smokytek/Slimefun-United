@@ -1,9 +1,11 @@
 # Slimefun United Italiano
 
 Fork con l'italiano impostato come lingua predefinita e la traduzione italiana
-incorporata per tutti gli oggetti Slimefun, inclusi nomi e descrizioni. Non
-richiede SlimefunTranslation o altri plugin esterni. Gli ID restano invariati e
-il selettore multilingua integrato resta disponibile per i messaggi.
+per tutti gli oggetti Slimefun, inclusi nomi e descrizioni. Non richiede
+SlimefunTranslation o altri plugin esterni. Al primo avvio crea i file YAML
+modificabili in `plugins/Slimefun/translations/it/slimefun/`: cambia `name` o
+`lore` e riavvia il server. Gli ID restano invariati e il selettore multilingua
+integrato resta disponibile per i messaggi.
 
 Progetto originale: https://github.com/Slimefun-United/Slimefun-United
 
