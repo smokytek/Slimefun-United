@@ -1,0 +1,68 @@
+enabled: true
+
+# Plugin mostrati nella wiki. Slimefun indica il contenuto del core.
+included-addons:
+  - Slimefun
+  - Supreme
+  - ExoticGarden
+  - FluffyMachines
+  - Gastronomicon
+  - ElectricSpawners
+  - DyedBackpacks
+  - ExtraGear
+  - SlimyTreeTaps
+
+layout:
+  columns: 3
+  categories-per-page: 15
+  subcategories-per-page: 15
+  items-per-page: 12
+  item-lines-per-page: 10
+  # Larghezza del testo interno: valori più bassi mandano a capo le righe lunghe.
+  item-body-width: 190
+  button-width: 200
+  # Il pannello viene mostrato solo quando ItemsAdder e PlaceholderAPI sono attivi.
+  item-panel-enabled: true
+
+placeholders:
+  # PlaceholderAPI/ItemsAdder: sostituisci questi valori con i placeholder
+  # che producono le immagini del lucchetto nel tuo font pack.
+  locked: '%img_lock%'
+  unlocked: '%img_unlock%'
+  # Placeholder mostrato dietro ai dettagli degli oggetti.
+  # Può essere sostituito con qualsiasi altra font image ItemsAdder.
+  panel: '%img_wiki_panel%'
+
+texts:
+  title: '<gold><bold>Wiki Slimefun</bold></gold>'
+  categories: '<gold>Categorie</gold> <gray>• Pagina {page}/{pages}</gray>'
+  subcategories: '<gold>{category}</gold> <gray>• Sottocategorie</gray>'
+  items: '<gold>{category}</gold> <gray>• Oggetti • {page}/{pages}</gray>'
+  item: '<gold><sc>{item}</sc></gold> <dark_gray>•</dark_gray> <gray>{page}/{pages}</gray>'
+  category-button: '<yellow><sc>{category}</sc></yellow>'
+  item-button: '{lock} <yellow>{item}</yellow>'
+  previous: '<gray>← Pagina precedente</gray>'
+  next: '<gray>Pagina successiva →</gray>'
+  back: '<gray>← Indietro</gray>'
+  close: '<red>Chiudi</red>'
+  empty: '<gray>Nessun contenuto disponibile.</gray>'
+  profile-loading: '<yellow>Il profilo Slimefun è ancora in caricamento. Riprova tra un istante.</yellow>'
+  console: '<red>Questo comando può essere utilizzato soltanto in gioco.</red>'
+  unknown: '<red>Pagina wiki non trovata.</red>'
+  status-locked: '<red>✘ <sc>Ricerca non sbloccata</sc></red>'
+  status-unlocked: '<green>✔ <sc>Ricerca sbloccata</sc></green>'
+  separator: '<#8a6500>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</#8a6500>'
+  section: '<gold><sc>{section}</sc></gold>'
+  section-divider: '<#8a6500>━━━━</#8a6500> <gold><sc>{section}</sc></gold> <#8a6500>━━━━</#8a6500>'
+
+# Le schede vengono generate automaticamente usando registro, lore, ricetta,
+# ricerca, addon, energia e impostazioni dell'oggetto. Qui puoi sostituire o
+# integrare il testo di qualsiasi oggetto usando il suo ID Slimefun.
+items:
+  GN_CRAB_TRAP:
+    description:
+      - '<gray>Cattura automaticamente un granchio nei biomi acquatici compatibili.</gray>'
+      - '<gray>La cattura richiede normalmente da 60 a 180 secondi.</gray>'
+    usage:
+      - '<white>Piazzala in un bioma acquatico e attendi il segnale.</white>'
+      - '<white>Usa il clic destro per ritirare il granchio e riavviare il timer.</white>'

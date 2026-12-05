@@ -1,35 +1,10 @@
 package io.github.thebusybiscuit.slimefun4.implementation.guide;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
-import java.util.logging.Level;
-
-import javax.annotation.Nonnull;
-import javax.annotation.ParametersAreNonnullByDefault;
-
-import org.apache.commons.lang.Validate;
-import org.bukkit.ChatColor;
-import org.bukkit.Material;
-import org.bukkit.Tag;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.Recipe;
-import org.bukkit.inventory.RecipeChoice;
-import org.bukkit.inventory.RecipeChoice.MaterialChoice;
-
+import city.norain.slimefun4.VaultIntegration;
 import io.github.bakedlibs.dough.chat.ChatInput;
 import io.github.bakedlibs.dough.items.ItemStackFactory;
 import io.github.bakedlibs.dough.items.ItemUtils;
 import io.github.bakedlibs.dough.recipes.MinecraftRecipe;
-
-import city.norain.slimefun4.VaultIntegration;
-
 import io.github.thebusybiscuit.slimefun4.api.SlimefunAddon;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
@@ -53,9 +28,31 @@ import io.github.thebusybiscuit.slimefun4.utils.ChatUtils;
 import io.github.thebusybiscuit.slimefun4.utils.ChestMenuUtils;
 import io.github.thebusybiscuit.slimefun4.utils.compatibility.VersionedItemFlag;
 import io.github.thebusybiscuit.slimefun4.utils.itemstack.SlimefunGuideItem;
-
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.logging.Level;
+import javax.annotation.Nonnull;
+import javax.annotation.ParametersAreNonnullByDefault;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu.MenuClickHandler;
+import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ClickAction;
+import org.apache.commons.lang.Validate;
+import org.bukkit.ChatColor;
+import org.bukkit.GameMode;
+import org.bukkit.Material;
+import org.bukkit.Tag;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Recipe;
+import org.bukkit.inventory.RecipeChoice;
+import org.bukkit.inventory.RecipeChoice.MaterialChoice;
 
 /**
  * The {@link SurvivalSlimefunGuide} is the standard version of our {@link SlimefunGuide}.
@@ -71,12 +68,17 @@ import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu.MenuClickHan
 public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
 
     private static final int MAX_ITEM_GROUPS = 36;
+    private static final String BOOK_NAME = "&aGuida di Slimefun &7(Menu a inventario)";
 
-    private final int[] recipeSlots = { 3, 4, 5, 12, 13, 14, 21, 22, 23 };
-    private final ItemStack item;
+    private final int[] recipeSlots = {3, 4, 5, 12, 13, 14, 21, 22, 23};
+    private ItemStack item;
 
     public SurvivalSlimefunGuide() {
-        item = new SlimefunGuideItem(this, "&aSlimefun Guide &7(Chest GUI)");
+        item = SlimefunGuideItem.localized(this, BOOK_NAME);
+    }
+
+    public void reloadGuideBook(ConfigurationSection config) {
+        item = SlimefunGuideItem.localized(this, BOOK_NAME, config);
     }
 
     /**
@@ -85,7 +87,7 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
      */
     @Deprecated(forRemoval = true, since = "4.10")
     public SurvivalSlimefunGuide(boolean showVanillaRecipes, boolean showHiddenItemGroupsInSearch) {
-        item = new SlimefunGuideItem(this, "&aSlimefun Guide &7(Chest GUI)");
+        this();
     }
 
     @Override
@@ -344,7 +346,9 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
                             "",
                             Slimefun.getLocalization().getMessage(p, "guide.locked-item.cost-header") + costMessage));
             menu.addMenuClickHandler(index, (pl, slot, item, action) -> {
-                research.unlockFromGuide(this, p, profile, sfitem, itemGroup, page);
+                if (!tryTakeCreativeItem(pl, sfitem, action)) {
+                    research.unlockFromGuide(this, p, profile, sfitem, itemGroup, page);
+                }
                 return false;
             });
         } else {
@@ -352,7 +356,9 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
             menu.addMenuClickHandler(index, (pl, slot, item, action) -> {
                 try {
                     if (isSurvivalMode()) {
-                        displayItem(profile, sfitem, true);
+                        if (!tryTakeCreativeItem(pl, sfitem, action)) {
+                            displayItem(profile, sfitem, true);
+                        }
                     } else if (pl.hasPermission("slimefun.cheat.items")) {
                         if (sfitem instanceof MultiBlockMachine) {
                             Slimefun.getLocalization().sendMessage(pl, "guide.cheat.no-multiblocks");
@@ -380,6 +386,23 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
                 return false;
             });
         }
+    }
+
+    private static boolean tryTakeCreativeItem(Player player, SlimefunItem item, ClickAction action) {
+        if (!action.isShiftClicked()
+                || player.getGameMode() != GameMode.CREATIVE
+                || !player.hasPermission("slimefun.cheat.items")
+                || item.isDisabledIn(player.getWorld())
+                || !hasPermission(player, item)) {
+            return false;
+        }
+
+        if (item instanceof MultiBlockMachine) {
+            Slimefun.getLocalization().sendMessage(player, "guide.cheat.no-multiblocks");
+        } else {
+            player.getInventory().addItem(ItemStackFactory.create(item.getItem(), 1));
+        }
+        return true;
     }
 
     @Override
@@ -429,7 +452,7 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
                     try {
                         if (!isSurvivalMode()) {
                             pl.getInventory().addItem(slimefunItem.getItem().clone());
-                        } else {
+                        } else if (!tryTakeCreativeItem(pl, slimefunItem, action)) {
                             displayItem(profile, slimefunItem, true);
                         }
                     } catch (Exception | LinkageError x) {
@@ -530,12 +553,13 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
                 menu.addItem(i, ChestMenuUtils.getBackground(), ChestMenuUtils.getEmptyClickHandler());
             }
 
-            menu.addItem(28, ChestMenuUtils.getPreviousButton(p, index + 1, recipes.length), (pl, slot, action, stack) -> {
-                if (index > 0) {
-                    showMinecraftRecipe(recipes, index - 1, item, profile, p, true);
-                }
-                return false;
-            });
+            menu.addItem(
+                    28, ChestMenuUtils.getPreviousButton(p, index + 1, recipes.length), (pl, slot, action, stack) -> {
+                        if (index > 0) {
+                            showMinecraftRecipe(recipes, index - 1, item, profile, p, true);
+                        }
+                        return false;
+                    });
 
             menu.addItem(34, ChestMenuUtils.getNextButton(p, index + 1, recipes.length), (pl, slot, action, stack) -> {
                 if (index < recipes.length - 1) {
@@ -584,25 +608,23 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
         }
 
         ChestMenu menu = create(p);
-        Optional<String> wiki = item.getWikipage();
-
-        if (wiki.isPresent()) {
-            menu.addItem(
-                    8,
-                    ItemStackFactory.create(
-                            Material.KNOWLEDGE_BOOK,
-                            ChatColor.WHITE + Slimefun.getLocalization().getMessage(p, "guide.tooltips.wiki"),
-                            "",
-                            ChatColor.GRAY
-                                    + "\u21E8 "
-                                    + ChatColor.GREEN
-                                    + Slimefun.getLocalization().getMessage(p, "guide.tooltips.open-itemgroup")));
-            menu.addMenuClickHandler(8, (pl, slot, itemstack, action) -> {
-                pl.closeInventory();
-                ChatUtils.sendURL(pl, wiki.get());
-                return false;
-            });
-        }
+        menu.addItem(
+                8,
+                ItemStackFactory.create(
+                        Material.KNOWLEDGE_BOOK,
+                        ChatColor.WHITE + Slimefun.getLocalization().getMessage(p, "guide.tooltips.wiki"),
+                        "",
+                        ChatColor.GRAY
+                                + "\u21E8 "
+                                + ChatColor.GREEN
+                                + Slimefun.getLocalization().getMessage(p, "guide.tooltips.open-itemgroup")));
+        menu.addMenuClickHandler(8, (pl, slot, itemstack, action) -> {
+            pl.closeInventory();
+            // Every item in the Italian distribution is documented by the bundled
+            // in-game wiki, so no external (and potentially untranslated) URL is used.
+            pl.performCommand("wiki item " + item.getId());
+            return false;
+        });
 
         AsyncRecipeChoiceTask task = new AsyncRecipeChoiceTask();
 
@@ -615,6 +637,12 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
         ItemStack[] recipe = item.getRecipe();
 
         displayItem(menu, profile, p, item, result, recipeType, recipe, task);
+        if (isSurvivalMode()) {
+            menu.addMenuClickHandler(16, (pl, slot, itemstack, action) -> {
+                tryTakeCreativeItem(pl, item, action);
+                return false;
+            });
+        }
 
         if (item instanceof RecipeDisplayItem recipeDisplayItem) {
             displayRecipes(p, profile, menu, recipeDisplayItem, 0);
@@ -711,7 +739,11 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
         if (isSurvivalMode() && history.size() > 1) {
             menu.addItem(
                     slot,
-                    ChestMenuUtils.getBackButton(p, "", "&fLeft Click: &7Return to previous page", "&fShift + Left Click: &7Return to main menu"));
+                    ChestMenuUtils.getBackButton(
+                            p,
+                            "",
+                            "&fLeft Click: &7Return to previous page",
+                            "&fShift + Left Click: &7Return to main menu"));
 
             menu.addMenuClickHandler(slot, (pl, s, is, action) -> {
                 if (action.isShiftClicked()) {
@@ -768,7 +800,9 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
 
             if (page == 0) {
                 for (int i = 27; i < 36; i++) {
-                    menu.replaceExistingItem(i, ItemStackFactory.create(ChestMenuUtils.getBackground(), sfItem.getRecipeSectionLabel(p)));
+                    menu.replaceExistingItem(
+                            i,
+                            ItemStackFactory.create(ChestMenuUtils.getBackground(), sfItem.getRecipeSectionLabel(p)));
                     menu.addMenuClickHandler(i, ChestMenuUtils.getEmptyClickHandler());
                 }
             }
@@ -856,8 +890,10 @@ public class SurvivalSlimefunGuide implements SlimefunGuideImplementation {
 
     @ParametersAreNonnullByDefault
     private void printErrorMessage(Player p, Throwable x) {
-        p.sendMessage(ChatColor.DARK_RED + "An internal server error has occurred. Please inform an admin, check the console for further info.");
-        Slimefun.logger().log(Level.SEVERE, "An error has occurred while trying to open a SlimefunItem in the guide!", x);
+        p.sendMessage(ChatColor.DARK_RED
+                + "An internal server error has occurred. Please inform an admin, check the console for further info.");
+        Slimefun.logger()
+                .log(Level.SEVERE, "An error has occurred while trying to open a SlimefunItem in the guide!", x);
     }
 
     @ParametersAreNonnullByDefault

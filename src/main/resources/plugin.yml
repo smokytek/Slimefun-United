@@ -10,6 +10,8 @@ description: Fork italiana autonoma di Slimefun United
 # Technical settings
 main: io.github.thebusybiscuit.slimefun4.implementation.Slimefun
 api-version: '1.19'
+depend:
+  - SottoSopraHolograms
 
 # (Soft) dependencies of Slimefun, we hook into these plugins.
 softdepend:
@@ -20,6 +22,7 @@ softdepend:
   - ItemsAdder
   - Vault
   - Orebfuscator
+  - OneBlockCore
 
 # We hook into these plugins too, but they depend on Slimefun.
 loadBefore:
@@ -28,6 +31,15 @@ loadBefore:
 
 # Our commands
 commands:
+  slimefuncalculator:
+    aliases: [sfc]
+    description: Calcola le materie prime base necessarie per un oggetto Slimefun
+    usage: /sfc calc <item>
+    permission: slimefun.command.calculator
+  wiki:
+    description: Apre la documentazione italiana di Slimefun e degli addon
+    usage: /wiki
+    permission: slimefun.command.wiki
   slimefun:
     aliases:
       - sf
@@ -38,6 +50,12 @@ commands:
 
 # Default permissions
 permissions:
+  slimefun.command.calculator:
+    description: Permette di utilizzare il calcolatore ricorsivo delle ricette Slimefun
+    default: true
+  slimefun.command.wiki:
+    description: Permette di consultare la wiki italiana tramite dialog
+    default: true
   slimefun.cheat.items:
     description: Allows the player to cheat Slimefun items
     default: op
@@ -91,6 +109,9 @@ permissions:
     default: op
   slimefun.command.blockdata:
     description: Allows managing Slimefun block data
+    default: op
+  slimefun.command.models:
+    description: Allows inspecting and reloading placed models
     default: op
   slimefun.command.banitem:
     description: Allows disabling Slimefun items

@@ -14,9 +14,10 @@ import io.github.thebusybiscuit.slimefun4.core.handlers.BlockUseHandler;
 import io.github.thebusybiscuit.slimefun4.core.services.holograms.HologramsService;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.implementation.handlers.SimpleBlockBreakHandler;
-import io.github.thebusybiscuit.slimefun4.utils.ArmorStandUtils;
 import io.github.thebusybiscuit.slimefun4.utils.ChatUtils;
 import io.github.thebusybiscuit.slimefun4.utils.NumberUtils;
+import it.sottosopra.holograms.Hologram;
+import it.sottosopra.holograms.api.HologramAPI;
 import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu;
@@ -24,7 +25,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.inventory.ItemStack;
@@ -44,6 +44,7 @@ import org.bukkit.inventory.ItemStack;
 public class HologramProjector extends SlimefunItem implements HologramOwner {
 
     private static final String OFFSET_PARAMETER = "offset";
+    private static final String HOLOGRAM_ID_PREFIX = "slimefun_projector_";
 
     @ParametersAreNonnullByDefault
     public HologramProjector(
@@ -64,11 +65,11 @@ public class HologramProjector extends SlimefunItem implements HologramOwner {
             public void onPlayerPlace(BlockPlaceEvent e) {
                 Block b = e.getBlockPlaced();
                 var blockData = StorageCacheUtils.getBlock(b.getLocation());
-                blockData.setData("text", "Use the projector to edit this text");
+                blockData.setData("text", "&fUsa il proiettore per modificare questo testo");
                 blockData.setData(OFFSET_PARAMETER, "0.5");
                 blockData.setData("owner", e.getPlayer().getUniqueId().toString());
 
-                getArmorStand(b, true);
+                getHologram(b, true);
             }
         };
     }
@@ -108,11 +109,11 @@ public class HologramProjector extends SlimefunItem implements HologramOwner {
 
         menu.addItem(
                 0,
-        ItemStackFactory.create(
-            Material.NAME_TAG,
-            "&7Displayed Text &e(Click to edit)",
-            "",
-            "&f" + ChatColors.color(StorageCacheUtils.getData(projector.getLocation(), "text"))));
+                ItemStackFactory.create(
+                        Material.NAME_TAG,
+                        "&7Displayed Text &e(Click to edit)",
+                        "",
+                        "&f" + ChatColors.color(StorageCacheUtils.getData(projector.getLocation(), "text"))));
         menu.addMenuClickHandler(0, (pl, slot, item, action) -> {
             pl.closeInventory();
             Slimefun.getLocalization().sendMessage(pl, "machines.HOLOGRAM_PROJECTOR.enter-text", true);
@@ -125,9 +126,12 @@ public class HologramProjector extends SlimefunItem implements HologramOwner {
                     return;
                 }
 
-                ArmorStand hologram = getArmorStand(projector, true);
-                hologram.setCustomName(ChatColors.color(message));
-                StorageCacheUtils.setData(projector.getLocation(), "text", hologram.getCustomName());
+                Hologram hologram = getHologram(projector, true);
+                if (hologram != null) {
+                    hologram.setLines(java.util.List.of(toApiText(message)));
+                    StorageCacheUtils.setData(projector.getLocation(), "text", message);
+                    HologramAPI.getManager().saveAll();
+                }
                 openEditor(pl, projector);
             });
 
@@ -138,21 +142,24 @@ public class HologramProjector extends SlimefunItem implements HologramOwner {
                 1,
                 ItemStackFactory.create(
                         Material.CLOCK,
-            "&7Height: &e"
+                        "&7Height: &e"
                                 + NumberUtils.reparseDouble(Double.parseDouble(
                                                 StorageCacheUtils.getData(projector.getLocation(), OFFSET_PARAMETER))
                                         + 1.0D),
                         "",
-            "&fLeft Click: &7+0.1",
-            "&fRight Click: &7-0.1"));
+                        "&fLeft Click: &7+0.1",
+                        "&fRight Click: &7-0.1"));
         menu.addMenuClickHandler(1, (pl, slot, item, action) -> {
             var blockData = StorageCacheUtils.getBlock(projector.getLocation());
             double offset = NumberUtils.reparseDouble(
                     Double.parseDouble(blockData.getData(OFFSET_PARAMETER)) + (action.isRightClicked() ? -0.1F : 0.1F));
-            ArmorStand hologram = getArmorStand(projector, true);
+            Hologram hologram = getHologram(projector, true);
             Location l = new Location(
                     projector.getWorld(), projector.getX() + 0.5, projector.getY() + offset, projector.getZ() + 0.5);
-            hologram.teleport(l);
+            if (hologram != null) {
+                hologram.teleport(l);
+                HologramAPI.getManager().saveAll();
+            }
 
             blockData.setData(OFFSET_PARAMETER, String.valueOf(offset));
             openEditor(pl, projector);
@@ -162,35 +169,76 @@ public class HologramProjector extends SlimefunItem implements HologramOwner {
         menu.open(p);
     }
 
-    private static ArmorStand getArmorStand(@Nonnull Block projector, boolean createIfNoneExists) {
+    private static Hologram getHologram(@Nonnull Block projector, boolean createIfNoneExists) {
         var blockData = StorageCacheUtils.getBlock(projector.getLocation());
         String nametag = blockData.getData("text");
         double offset = Double.parseDouble(blockData.getData(OFFSET_PARAMETER));
         Location l = new Location(
                 projector.getWorld(), projector.getX() + 0.5, projector.getY() + offset, projector.getZ() + 0.5);
+        String id = hologramId(projector);
+        Hologram hologram = HologramAPI.get(id);
 
-        for (Entity n : l.getChunk().getEntities()) {
-            if (n instanceof ArmorStand armorStand && l.distanceSquared(n.getLocation()) < 0.4) {
-                String customName = n.getCustomName();
-
-                if (customName != null && customName.equals(nametag)) {
-                    return armorStand;
-                }
-            }
+        if (hologram != null) {
+            return hologram;
         }
 
         if (!createIfNoneExists) {
             return null;
         }
 
-        return ArmorStandUtils.spawnArmorStand(l, nametag);
+        removeLegacyArmorStands(l);
+        return HologramAPI.builder(id, l)
+                .persistent(true)
+                .background("transparent")
+                .shadowed(true)
+                .seeThrough(true)
+                .lineWidth(300)
+                .viewRange(1.0)
+                .line(toApiText(nametag))
+                .build();
+    }
+
+    public static void restoreIslandHologram(Block block) {
+        HologramAPI.delete(hologramId(block));
+        getHologram(block, true);
     }
 
     private static void killArmorStand(@Nonnull Block b) {
-        ArmorStand hologram = getArmorStand(b, false);
-
-        if (hologram != null) {
-            hologram.remove();
+        HologramAPI.delete(hologramId(b));
+        var blockData = StorageCacheUtils.getBlock(b.getLocation());
+        if (blockData != null && blockData.getData(OFFSET_PARAMETER) != null) {
+            double offset = Double.parseDouble(blockData.getData(OFFSET_PARAMETER));
+            removeLegacyArmorStands(new Location(
+                    b.getWorld(), b.getX() + 0.5, b.getY() + offset, b.getZ() + 0.5));
         }
+    }
+
+    private static String hologramId(Block block) {
+        return HOLOGRAM_ID_PREFIX
+                + block.getWorld().getUID().toString().replace("-", "")
+                + '_'
+                + block.getX()
+                + '_'
+                + block.getY()
+                + '_'
+                + block.getZ();
+    }
+
+    private static String toApiText(String text) {
+        return text == null ? "" : text.replace('§', '&');
+    }
+
+    private static void removeLegacyArmorStands(Location location) {
+        location.getWorld()
+                .getNearbyEntities(
+                        location,
+                        0.5,
+                        0.5,
+                        0.5,
+                        entity -> entity instanceof ArmorStand armorStand
+                                && !armorStand.isVisible()
+                                && armorStand.isSilent()
+                                && !armorStand.hasGravity())
+                .forEach(org.bukkit.entity.Entity::remove);
     }
 }

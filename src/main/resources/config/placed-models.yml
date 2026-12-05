@@ -1,0 +1,14 @@
+# ELECTRIC_FURNACE cerca slimefun:electric_furnace e poi slimefun:electric_furnace_placed per REAL_NOTE.
+# Aggiungi qui solo gli oggetti con ID diversi, o per cambiare la modalità.
+# Modalità: auto (predefinita), real-note (macchine a blocco singolo con menu Slimefun), overlay (mantiene il blocco originale), vanilla.
+# Con real-note, la fork cerca anche l'ID con suffisso _placed se itemsadder-id è assente.
+# L'overlay mostra il modello dell'item sopra il blocco. Il blocco originale resta visibile dove il modello non lo copre.
+# Esempio:
+# overrides:
+#   ELECTRIC_FURNACE:
+#     itemsadder-id: "macchinari:forno_elettrico"
+#   FREEZER:
+#     mode: real-note
+#   ELECTRIC_PRESS:
+#     mode: overlay
+overrides: {}

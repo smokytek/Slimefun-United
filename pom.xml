@@ -9,7 +9,7 @@
 
     <!-- Our default version will be SNAPSHOT, this will prevent auto updates -->
     <!-- from overriding our local test file -->
-    <version>4.10-ITALIANO-1.0.2</version>
+    <version>4.10-26.2-ITALIANO-1.1.29</version>
     <inceptionYear>2013</inceptionYear>
     <packaging>jar</packaging>
 
@@ -26,10 +26,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Target Java 17 -->
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
 
         <!-- Paper properties -->
-        <paper.version>1.21.10</paper.version>
+        <paper.version>26.2.build.121-stable</paper.version>
         <paper.javadocs>https://papermc.io/javadocs</paper.javadocs>
 
         <!-- Default settings for sonarcloud.io -->
@@ -124,7 +124,7 @@
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>1.18.34</version>
+                            <version>1.18.42</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
@@ -195,7 +195,7 @@
                 <!-- Dependency shading -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>3.6.2</version>
 
                 <configuration>
                     <!-- Relocate these to avoid clashes and conflicts -->
@@ -381,8 +381,11 @@
                     <include>plugin.yml</include>
                     <include>config.yml</include>
                     <include>item-models.yml</include>
+                    <include>config/placed-models.yml</include>
                     <include>profile-storage.yml</include>
                     <include>block-storage.yml</include>
+                    <include>wiki.yml</include>
+                    <include>calculator.yml</include>
 
                     <include>wiki.json</include>
                     <include>languages/translators.json</include>
@@ -423,11 +426,19 @@
     <dependencies>
         <!-- Hard dependencies -->
 
+        <!-- Packet-only holograms used by all Slimefun hologram producers -->
+        <dependency>
+            <groupId>dev.fil</groupId>
+            <artifactId>SottoSopraHolograms</artifactId>
+            <version>3.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- Paper -->
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>${paper.version}-R0.1-SNAPSHOT</version>
+            <version>${paper.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -442,7 +453,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.34</version>
+            <version>1.18.42</version>
             <scope>provided</scope>
         </dependency>
 

@@ -13,6 +13,7 @@ import io.github.thebusybiscuit.slimefun4.api.player.PlayerProfile;
 import io.github.thebusybiscuit.slimefun4.api.researches.Research;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -241,6 +242,56 @@ public class ProfileDataController extends ADataController {
         return result.stream()
                 .map(record -> NamespacedKey.fromString(record.get(FieldKey.RESEARCH_ID)))
                 .collect(Collectors.toSet());
+    }
+
+    /**
+     * Loads the number of valid unlocked researches for every stored player.
+     * This method performs a storage read and must only be called asynchronously.
+     *
+     * @return a map whose keys are player UUID strings and whose values are research counts
+     */
+    @Nonnull
+    public Map<String, Integer> getResearchCounts() {
+        checkDestroy();
+        var key = new RecordKey(DataScope.PLAYER_RESEARCH);
+        key.addField(FieldKey.PLAYER_UUID);
+        key.addField(FieldKey.RESEARCH_ID);
+
+        var counts = new HashMap<String, Integer>();
+        for (var record : getData(key)) {
+            var uuid = record.get(FieldKey.PLAYER_UUID);
+            var researchId = NamespacedKey.fromString(record.get(FieldKey.RESEARCH_ID));
+            if (uuid != null
+                    && researchId != null
+                    && Research.getResearch(researchId).isPresent()) {
+                counts.merge(uuid, 1, Integer::sum);
+            }
+        }
+        return counts;
+    }
+
+    /**
+     * Loads the last known name of every stored player.
+     * This method performs a storage read and must only be called asynchronously.
+     *
+     * @return a map whose keys are player UUID strings and whose values are player names
+     */
+    @Nonnull
+    public Map<String, String> getPlayerNames() {
+        checkDestroy();
+        var key = new RecordKey(DataScope.PLAYER_PROFILE);
+        key.addField(FieldKey.PLAYER_UUID);
+        key.addField(FieldKey.PLAYER_NAME);
+
+        var names = new HashMap<String, String>();
+        for (var record : getData(key)) {
+            var uuid = record.get(FieldKey.PLAYER_UUID);
+            var name = record.get(FieldKey.PLAYER_NAME);
+            if (uuid != null && name != null && !name.isBlank()) {
+                names.put(uuid, name);
+            }
+        }
+        return names;
     }
 
     @Deprecated

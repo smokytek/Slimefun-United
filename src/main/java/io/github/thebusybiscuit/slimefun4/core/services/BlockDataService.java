@@ -132,6 +132,18 @@ public class BlockDataService implements Keyed {
         return getBlockData(b, namespacedKey);
     }
 
+    public void clearBlockData(@Nonnull Block block) {
+        if (!(block.getState() instanceof TileState state)) {
+            return;
+        }
+        var data = state.getPersistentDataContainer();
+        if (data.has(namespacedKey) || data.has(universalDataKey)) {
+            data.remove(namespacedKey);
+            data.remove(universalDataKey);
+            state.update(false, false);
+        }
+    }
+
     public Optional<UUID> getUniversalDataUUID(@Nonnull Block b) {
         var uuid = getBlockData(b, universalDataKey);
 

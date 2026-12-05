@@ -12,6 +12,7 @@ import io.github.thebusybiscuit.slimefun4.core.handlers.BlockUseHandler;
 import io.github.thebusybiscuit.slimefun4.core.handlers.ItemUseHandler;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.implementation.SlimefunItems;
+import io.github.bakedlibs.dough.protection.Interaction;
 import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 import java.util.Optional;
 import javax.annotation.Nonnull;
@@ -64,6 +65,20 @@ public class SlimefunItemInteractListener implements Listener {
 
             // Fire our custom Event
             PlayerRightClickEvent event = new PlayerRightClickEvent(e);
+
+            // Check protection before firing any Slimefun or addon handler. Some
+            // machines open their GUI inside a BlockUseHandler, before Bukkit's
+            // cancelled PlayerInteractEvent would otherwise be observed.
+            if (e.getClickedBlock() != null
+                    && event.getSlimefunBlock().isPresent()
+                    && !Slimefun.getProtectionManager()
+                            .hasPermission(e.getPlayer(), e.getClickedBlock(), Interaction.INTERACT_BLOCK)) {
+                e.setCancelled(true);
+                event.setUseBlock(Result.DENY);
+                event.setUseItem(Result.DENY);
+                return;
+            }
+
             Bukkit.getPluginManager().callEvent(event);
 
             boolean itemUsed = e.getHand() == EquipmentSlot.OFF_HAND;

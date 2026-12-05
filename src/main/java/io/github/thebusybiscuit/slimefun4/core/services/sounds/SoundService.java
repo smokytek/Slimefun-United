@@ -2,6 +2,7 @@ package io.github.thebusybiscuit.slimefun4.core.services.sounds;
 
 import com.google.common.base.Preconditions;
 import io.github.bakedlibs.dough.config.Config;
+import io.github.thebusybiscuit.slimefun4.core.config.ReloadableYaml;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import java.util.EnumMap;
 import java.util.Map;
@@ -49,11 +50,23 @@ public class SoundService {
      */
     public void reload(boolean save) {
         config.reload();
+        applySounds();
+        if (save) {
+            config.save();
+        }
+    }
 
+    public boolean reload() {
+        return ReloadableYaml.reload(Slimefun.instance(), config) && applySounds();
+    }
+
+    private boolean applySounds() {
+        boolean success = true;
         for (SoundEffect sound : SoundEffect.values()) {
             try {
                 reloadSound(sound);
             } catch (Exception | LinkageError x) {
+                success = false;
                 Slimefun.logger()
                         .log(
                                 Level.SEVERE,
@@ -64,9 +77,7 @@ public class SoundService {
             }
         }
 
-        if (save) {
-            config.save();
-        }
+        return success;
     }
 
     private void reloadSound(@Nonnull SoundEffect sound) {

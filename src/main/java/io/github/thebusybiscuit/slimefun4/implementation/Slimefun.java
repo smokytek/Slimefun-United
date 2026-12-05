@@ -39,6 +39,7 @@ import io.github.thebusybiscuit.slimefun4.core.services.profiler.SlimefunProfile
 import io.github.thebusybiscuit.slimefun4.core.services.sounds.SoundService;
 import io.github.thebusybiscuit.slimefun4.implementation.items.altar.AncientAltar;
 import io.github.thebusybiscuit.slimefun4.implementation.items.altar.AncientPedestal;
+import io.github.thebusybiscuit.slimefun4.implementation.items.androids.AndroidVisuals;
 import io.github.thebusybiscuit.slimefun4.implementation.items.backpacks.Cooler;
 import io.github.thebusybiscuit.slimefun4.implementation.items.magical.BeeWings;
 import io.github.thebusybiscuit.slimefun4.implementation.items.tools.GrapplingHook;
@@ -102,11 +103,14 @@ import io.github.thebusybiscuit.slimefun4.implementation.setup.ResearchSetup;
 import io.github.thebusybiscuit.slimefun4.implementation.setup.SlimefunItemSetup;
 import io.github.thebusybiscuit.slimefun4.implementation.tasks.SlimefunStartupTask;
 import io.github.thebusybiscuit.slimefun4.implementation.tasks.TickerTask;
+import io.github.thebusybiscuit.slimefun4.implementation.wiki.WikiDialogService;
+import io.github.thebusybiscuit.slimefun4.implementation.calculator.SlimefunCalculatorCommand;
 import io.github.thebusybiscuit.slimefun4.implementation.tasks.armor.RadiationTask;
 import io.github.thebusybiscuit.slimefun4.implementation.tasks.armor.RainbowArmorTask;
 import io.github.thebusybiscuit.slimefun4.implementation.tasks.armor.SlimefunArmorTask;
 import io.github.thebusybiscuit.slimefun4.implementation.tasks.armor.SolarHelmetTask;
 import io.github.thebusybiscuit.slimefun4.integrations.IntegrationsManager;
+import io.github.thebusybiscuit.slimefun4.integrations.PlacedModelRegistry;
 import io.github.thebusybiscuit.slimefun4.utils.NumberUtils;
 import io.github.thebusybiscuit.slimefun4.utils.tags.SlimefunTag;
 import io.papermc.lib.PaperLib;
@@ -176,6 +180,8 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
     private final SlimefunCommand command = new SlimefunCommand(this);
     private final TickerTask ticker = new TickerTask();
     private PlayerChatCatcher chatCatcher;
+    private WikiDialogService wikiDialogService;
+    private SlimefunCalculatorCommand calculatorCommand;
 
     // Services - Systems that fulfill certain tasks, treat them as a black box
     private final CustomItemDataService itemDataService = new CustomItemDataService(this, "slimefun_item");
@@ -191,12 +197,14 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
     private final PerWorldSettingsService worldSettingsService = new PerWorldSettingsService(this);
     private final MinecraftRecipeService recipeService = new MinecraftRecipeService(this);
     private final HologramsService hologramsService = new HologramsService(this);
+    private final AndroidVisuals androidVisuals = new AndroidVisuals(this);
     private final SoundService soundService = new SoundService(this);
     private final ThreadService threadService = new ThreadService(this);
     private final AnalyticsService analyticsService = new AnalyticsService(this);
 
     // Some other things we need
     private final IntegrationsManager integrations = new IntegrationsManager(this);
+    private final PlacedModelRegistry placedModels = new PlacedModelRegistry(this);
     private final SlimefunProfiler profiler = new SlimefunProfiler();
     private final SQLProfiler sqlProfiler = new SQLProfiler();
     private final GPSNetwork gpsNetwork = new GPSNetwork(this);
@@ -205,13 +213,10 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
     private NetworkManager networkManager;
     private LocalizationService local;
 
-    // Important config files for Slimefun
-    private final Config items = new Config(this, "Items.yml");
-    private final Config researches = new Config(this, "Researches.yml");
-
     // Listeners that need to be accessed elsewhere
     private final GrapplingHookListener grapplingHookListener = new GrapplingHookListener();
     private final BackpackListener backpackListener = new BackpackListener();
+    private BlockListener blockListener;
     private final SlimefunBowListener bowListener = new SlimefunBowListener();
 
     /**
@@ -353,7 +358,8 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
 
         var config = cfgManager.getPluginConfig();
         String chatPrefix = config.getString("options.chat-prefix");
-        String serverDefaultLanguage = config.getString("options.language");
+        // Questa distribuzione è destinata esclusivamente a server italiani.
+        String serverDefaultLanguage = "it";
         local = new LocalizationService(this, chatPrefix, serverDefaultLanguage);
 
         int networkSize = config.getInt("networks.max-size");
@@ -397,6 +403,11 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
         logger.log(Level.INFO, "Loading researches...");
         loadResearches();
 
+        wikiDialogService = new WikiDialogService(this);
+        wikiDialogService.register();
+        calculatorCommand = new SlimefunCalculatorCommand(this);
+        calculatorCommand.register();
+
         PostSetup.setupWiki();
 
         // All Slimefun Listeners
@@ -406,6 +417,7 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
         SlimefunExtended.init(this);
 
         registerListeners();
+        androidVisuals.register();
 
         // Initiating various Stuff and all items with a slight delay (0ms after the Server finished loading)
         runSync(
@@ -503,6 +515,7 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
 
         // Cancel all tasks from this plugin immediately
         Bukkit.getScheduler().cancelTasks(this);
+        androidVisuals.clear();
 
         // TODO: Figure out why this code in commented out
         // Finishes all started movements/removals of block data
@@ -608,8 +621,20 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
             }
 
             // Now check the actual Version of Minecraft
-            int version = PaperLib.getMinecraftVersion();
-            int patchVersion = PaperLib.getMinecraftPatchVersion();
+            String[] versionParts = Bukkit.getMinecraftVersion().split("\\.");
+            int version;
+            int patchVersion;
+
+            // Minecraft 26.1 dropped the historical leading "1" from its version
+            // number. Older PaperLib releases interpret 26.2 as 1.0.x, so use the
+            // version exposed directly by Bukkit instead.
+            if (versionParts.length >= 2 && !"1".equals(versionParts[0])) {
+                version = Integer.parseInt(versionParts[0]);
+                patchVersion = Integer.parseInt(versionParts[1]);
+            } else {
+                version = Integer.parseInt(versionParts[1]);
+                patchVersion = versionParts.length >= 3 ? Integer.parseInt(versionParts[2]) : 0;
+            }
 
             if (version > 0) {
                 // Check all supported versions of Minecraft
@@ -712,7 +737,8 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
         new MultiBlockListener(this);
         new GadgetsListener(this);
         new DispenserListener(this);
-        new BlockListener(this);
+        placedModels.loadConfiguration();
+        blockListener = new BlockListener(this);
         new EnhancedFurnaceListener(this);
         new ItemPickupListener(this);
         new ItemDropListener(this);
@@ -869,12 +895,20 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
 
     public static @Nonnull Config getResearchCfg() {
         validateInstance();
-        return instance.researches;
+        return instance.cfgManager.getResearchesConfig();
     }
 
     public static @Nonnull Config getItemCfg() {
         validateInstance();
-        return instance.items;
+        return instance.cfgManager.getItemsConfig();
+    }
+
+    public boolean reloadWiki() {
+        return wikiDialogService != null && wikiDialogService.reloadConfiguration();
+    }
+
+    public boolean reloadCalculator() {
+        return calculatorCommand != null && calculatorCommand.reloadConfiguration();
     }
 
     /**
@@ -960,6 +994,11 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
         return instance.hologramsService;
     }
 
+    public static @Nonnull AndroidVisuals getAndroidVisuals() {
+        validateInstance();
+        return instance.androidVisuals;
+    }
+
     /**
      * This returns our {@link  SoundService} which handles the configuration of all sounds used in Slimefun
      *
@@ -980,6 +1019,15 @@ public final class Slimefun extends JavaPlugin implements SlimefunAddon, ICompat
     public static @Nonnull IntegrationsManager getIntegrations() {
         validateInstance();
         return instance.integrations;
+    }
+
+    public static @Nonnull PlacedModelRegistry getPlacedModels() {
+        validateInstance();
+        return instance.placedModels;
+    }
+
+    public BlockListener getBlockListener() {
+        return blockListener;
     }
 
     /**

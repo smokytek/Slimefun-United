@@ -40,8 +40,25 @@ public final class SlimefunExtended {
         try {
             minecraftVersion = MinecraftVersion.of(sf.getServer());
         } catch (UnknownServerVersionException e) {
-            sf.getLogger().log(Level.WARNING, "Unable to recognize your server version :(");
-            return false;
+            String[] versionParts = sf.getServer().getMinecraftVersion().split("\\.");
+            try {
+                int major;
+                int minor;
+                int patch;
+                if (versionParts.length >= 2 && !"1".equals(versionParts[0])) {
+                    major = Integer.parseInt(versionParts[0]);
+                    minor = Integer.parseInt(versionParts[1]);
+                    patch = versionParts.length >= 3 ? Integer.parseInt(versionParts[2]) : 0;
+                } else {
+                    major = Integer.parseInt(versionParts[0]);
+                    minor = Integer.parseInt(versionParts[1]);
+                    patch = versionParts.length >= 3 ? Integer.parseInt(versionParts[2]) : 0;
+                }
+                minecraftVersion = new MinecraftVersion(major, minor, patch);
+            } catch (RuntimeException parsingFailure) {
+                sf.getLogger().log(Level.WARNING, "Unable to recognize your server version :(");
+                return false;
+            }
         }
 
         if (EnvironmentChecker.checkHybridServer()) {

@@ -15,6 +15,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.ParametersAreNonnullByDefault;
 import me.mrCookieSlime.CSCoreLibPlugin.general.Inventory.ChestMenu;
 import org.bukkit.entity.Player;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 
@@ -27,10 +28,16 @@ import org.bukkit.inventory.Recipe;
  */
 public class CheatSheetSlimefunGuide extends SurvivalSlimefunGuide {
 
-    private final ItemStack item;
+    private static final String BOOK_NAME = "&cGuida di Slimefun &4(Modalità amministratore)";
+    private ItemStack item;
 
     public CheatSheetSlimefunGuide() {
-        item = new SlimefunGuideItem(this, "&cSlimefun Guide &4(Cheat Sheet)");
+        item = SlimefunGuideItem.localized(this, BOOK_NAME);
+    }
+
+    @Override
+    public void reloadGuideBook(ConfigurationSection config) {
+        item = SlimefunGuideItem.localized(this, BOOK_NAME, config);
     }
 
     /**

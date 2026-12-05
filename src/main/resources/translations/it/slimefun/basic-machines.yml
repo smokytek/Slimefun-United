@@ -6,9 +6,9 @@ translations:
     name: "&4Cassa di Output"
     lore:
     - ""
-    - "&c&oUna macchina base tenterà di mettere"
-    - "&c&ooggetti in questa cassa se è posizionata"
-    - "&c&oadiacente al distributore."
+    - "&c&oRaccoglie i prodotti delle macchine adiacenti"
+    - "&c&ocon slot di uscita dedicati."
+    - "&c&oPer i multiblocchi, mettila accanto al distributore."
   ENHANCED_CRAFTING_TABLE:
     conditions:
       match-name: true

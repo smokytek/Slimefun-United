@@ -1,26 +1,24 @@
 package io.github.thebusybiscuit.slimefun4.implementation;
 
-import io.github.bakedlibs.dough.common.ChatColors;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import io.github.thebusybiscuit.slimefun4.core.services.ItalianTextFiles;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
+import net.kyori.adventure.text.Component;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.MemoryConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 /** Applica a tutti gli oggetti Slimefun i file YAML italiani modificabili. */
 final class ItalianItemTranslations {
+
+    private static final String TRANSLATIONS_PATH = "translations/it/slimefun/";
 
     private static final String[] FILES = {
         "armor.yml",
@@ -29,8 +27,6 @@ final class ItalianItemTranslations {
         "energy-and-electricity.yml",
         "food.yml",
         "gps.yml",
-        "guide.yml",
-        "lore-builder.yml",
         "magical-armor.yml",
         "magical-gadgets.yml",
         "magical-items.yml",
@@ -43,7 +39,6 @@ final class ItalianItemTranslations {
         "technical-components.yml",
         "technical-gadgets.yml",
         "tools.yml",
-        "ui.yml",
         "useful-items.yml",
         "weapons.yml"
     };
@@ -53,6 +48,8 @@ final class ItalianItemTranslations {
     static void applyTemplates(Slimefun plugin) {
         Map<String, Translation> translations = new HashMap<>();
         for (String file : FILES) load(plugin, file, translations);
+        var lore = ItalianTextFiles.load(plugin, TRANSLATIONS_PATH + "lore-builder.yml").getConfigurationSection("lore");
+        var templates = new ItalianLoreTemplates(lore == null ? new MemoryConfiguration() : lore);
 
         int applied = 0;
         for (Field field : SlimefunItems.class.getFields()) {
@@ -64,7 +61,7 @@ final class ItalianItemTranslations {
             try {
                 SlimefunItemStack item = (SlimefunItemStack) field.get(null);
                 Translation translation = item == null ? null : translations.get(item.getItemId());
-                if (translation != null && translateItemStack(item, translation)) applied++;
+                if (translation != null && translateItemStack(item, translation, templates)) applied++;
             } catch (IllegalAccessException ex) {
                 plugin.getLogger().log(Level.WARNING, "Impossibile tradurre il modello " + field.getName(), ex);
             }
@@ -74,55 +71,74 @@ final class ItalianItemTranslations {
     }
 
     private static void load(Slimefun plugin, String file, Map<String, Translation> translations) {
-        String resourcePath = "translations/it/slimefun/" + file;
-        File externalFile = new File(plugin.getDataFolder(), resourcePath);
-        if (!externalFile.exists()) {
-            plugin.saveResource(resourcePath, false);
+        var config = ItalianTextFiles.load(plugin, TRANSLATIONS_PATH + file);
+        ConfigurationSection items = config.getConfigurationSection("translations");
+        if (items == null) {
+            return;
         }
 
-        try (InputStream stream = new FileInputStream(externalFile)) {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
-                Translation translation = null;
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    if (line.matches("  [A-Z0-9_]+:")) {
-                        translation = new Translation();
-                        translations.put(line.substring(2, line.length() - 1), translation);
-                    } else if (translation != null && line.startsWith("    name: ")) {
-                        translation.name = scalar(line.substring(10));
-                    } else if (translation != null && line.startsWith("    - ")) {
-                        translation.lore.add(scalar(line.substring(6)));
+        for (String id : items.getKeys(false)) {
+            ConfigurationSection entry = items.getConfigurationSection(id);
+            if (entry == null) {
+                continue;
+            }
+
+            Map<Integer, String> overrides = new HashMap<>();
+            ConfigurationSection lines = entry.getConfigurationSection("lore-overrides");
+            if (lines != null) {
+                for (String key : lines.getKeys(false)) {
+                    try {
+                        int line = Integer.parseInt(key);
+                        if (line > 0 && lines.isString(key)) {
+                            overrides.put(line, lines.getString(key));
+                        }
+                    } catch (NumberFormatException ex) {
+                        plugin.getLogger().warning("Riga lore non valida per " + id + " in " + file + ": " + key);
                     }
                 }
             }
-        } catch (IOException ex) {
-            plugin.getLogger().log(Level.SEVERE, "Impossibile leggere la traduzione configurabile " + externalFile, ex);
+
+            translations.put(id, new Translation(entry.getString("name"), entry.getStringList("lore"), overrides));
         }
     }
 
-    private static String scalar(String value) {
-        if (value.length() >= 2 && value.startsWith("'") && value.endsWith("'"))
-            return value.substring(1, value.length() - 1).replace("''", "'");
-        if (value.length() >= 2 && value.startsWith("\"") && value.endsWith("\""))
-            return value.substring(1, value.length() - 1);
-        return value;
-    }
-
-    private static boolean translateItemStack(ItemStack item, Translation translation) {
+    private static boolean translateItemStack(ItemStack item, Translation translation, ItalianLoreTemplates templates) {
         ItemMeta meta = item.getItemMeta();
-        if (meta == null) return false;
-        meta.setDisplayName(ChatColors.color(translation.name));
-        if (!translation.lore.isEmpty()) {
-            List<String> lore = new ArrayList<>();
-            for (String line : translation.lore) lore.add(ChatColors.color(line));
-            meta.setLore(lore);
+        if (meta == null) {
+            return false;
         }
+
+        if (translation.name() != null) {
+            meta.displayName(ItalianTextFiles.legacyText(templates.resolve(translation.name())));
+        }
+
+        if (!translation.lore().isEmpty() || !translation.overrides().isEmpty()) {
+            List<Component> lore = new ArrayList<>();
+            if (translation.lore().isEmpty()) {
+                List<Component> original = meta.lore();
+                if (original != null) {
+                    lore.addAll(original);
+                }
+            } else {
+                for (String line : translation.lore()) {
+                    lore.add(ItalianTextFiles.legacyText(templates.resolve(line)));
+                }
+            }
+
+            // Override indices are one-based and include blank lines.
+            translation.overrides().forEach((line, text) -> {
+                if (line <= lore.size()) {
+                    lore.set(line - 1, ItalianTextFiles.legacyText(templates.resolve(text)));
+                }
+            });
+            if (!lore.isEmpty()) {
+                meta.lore(lore);
+            }
+        }
+
         item.setItemMeta(meta);
         return true;
     }
 
-    private static final class Translation {
-        private String name;
-        private final List<String> lore = new ArrayList<>();
-    }
+    private record Translation(String name, List<String> lore, Map<Integer, String> overrides) {}
 }

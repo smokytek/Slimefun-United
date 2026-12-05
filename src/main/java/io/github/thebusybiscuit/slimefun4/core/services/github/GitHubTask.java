@@ -1,5 +1,9 @@
 package io.github.thebusybiscuit.slimefun4.core.services.github;
 
+import io.github.bakedlibs.dough.skins.CustomGameProfile;
+import io.github.bakedlibs.dough.skins.PlayerSkin;
+import io.github.bakedlibs.dough.skins.UUIDLookup;
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
@@ -10,16 +14,9 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
 import org.bukkit.Bukkit;
-
-import io.github.bakedlibs.dough.skins.CustomGameProfile;
-import io.github.bakedlibs.dough.skins.PlayerSkin;
-import io.github.bakedlibs.dough.skins.UUIDLookup;
-import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 
 /**
  * This {@link GitHubTask} represents a {@link Runnable} that is run every X minutes.
@@ -77,6 +74,10 @@ class GitHubTask implements Runnable {
             }
         }
 
+        // Persist every texture obtained so far, even if GitHub pagination has
+        // not finished or Mojang interrupts a later request.
+        gitHubService.saveCache();
+
         if (requests >= MAX_REQUESTS_PER_MINUTE
                 && Slimefun.instance() != null
                 && Slimefun.instance().isEnabled()) {
@@ -91,16 +92,23 @@ class GitHubTask implements Runnable {
             }
         }
 
-        /**
-         * We only wanna save this if all Connectors finished already.
-         * This will run multiple times but thats okay, this way we get as much
-         * data as possible stored.
-         */
-        gitHubService.saveCache();
     }
 
     private int requestTexture(@Nonnull Contributor contributor, @Nonnull Map<String, String> skins) {
         if (!contributor.hasTexture()) {
+            // getTexture() could already display this disk cache, but it did not
+            // mark the contributor as resolved. The hourly task therefore still
+            // queried Mojang for the same UUID after every restart.
+            String cachedTexture = gitHubService.getCachedTexture(contributor.getName());
+            if (cachedTexture != null
+                    && !cachedTexture.isBlank()
+                    && !cachedTexture.equals(
+                            io.github.thebusybiscuit.slimefun4.utils.HeadTexture.UNKNOWN.getTexture())) {
+                contributor.setTexture(cachedTexture);
+                skins.put(contributor.getMinecraftName(), cachedTexture);
+                return 0;
+            }
+
             try {
                 if (skins.containsKey(contributor.getMinecraftName())) {
                     contributor.setTexture(skins.get(contributor.getMinecraftName()));

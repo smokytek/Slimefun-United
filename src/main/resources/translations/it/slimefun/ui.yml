@@ -3,12 +3,8 @@
 name: Slimefun UI items
 translations:
   _UI_SEARCH:
-    conditions:
-      force-load: true
-    name: "&7Ricerca..."
-    lore:
-    - ""
-    - "&7⇨ &bClicca per cercare un oggetto"
-    - ""
-    - "&cQui serve inserire il nome originale in inglese,"
-    - "&cse invece vuoi cercare i nomi in italiano, usa &e/sftr search <query> &c."
+    # Se omessi, nome e lore usano guide.search.name e guide.search.tooltip in messages.yml.
+    # name: "&7Ricerca..."
+    # lore:
+    # - "&7⇨ &bClicca per cercare un oggetto"
+    {}

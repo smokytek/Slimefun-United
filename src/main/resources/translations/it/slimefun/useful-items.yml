@@ -103,6 +103,11 @@ translations:
       3: "&fmantenendolo nell'inventario"
       5: "&7Dimensioni: &e27"
       8: "%sftrlore_RightClickToOpen%"
+  RESTORED_BACKPACK:
+    name: "&eZaino Recuperato"
+    lore-overrides:
+      2: "&7Recupera i tuoi oggetti smarriti"
+      5: "%sftrlore_RightClickToOpen%"
   TAPE_MEASURE:
     name: "&6Metro a Nastro"
     lore:

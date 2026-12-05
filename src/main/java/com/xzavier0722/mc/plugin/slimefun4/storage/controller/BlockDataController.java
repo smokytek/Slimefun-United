@@ -23,6 +23,7 @@ import com.xzavier0722.mc.plugin.slimefun4.storage.util.InvStorageUtils;
 import com.xzavier0722.mc.plugin.slimefun4.storage.util.LocationUtils;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -818,7 +819,7 @@ public class BlockDataController extends ADataController {
 
         loadChunkData(chunkData);
 
-    // Load block data grouped by chunk
+        // Load block data grouped by chunk
 
         var key = new RecordKey(DataScope.BLOCK_RECORD);
         key.addField(FieldKey.LOCATION);
@@ -861,8 +862,9 @@ public class BlockDataController extends ADataController {
         getData(key, true).forEach(data -> chunkKeys.add(data.get(FieldKey.CHUNK)));
 
         chunkKeys.forEach(cKey -> loadChunk(LocationUtils.toChunk(world, cKey), false, true));
-        logger.log(
-                Level.INFO, "World {0} data loaded in {1}ms", new Object[] {worldName, (System.currentTimeMillis() - start)});
+        logger.log(Level.INFO, "World {0} data loaded in {1}ms", new Object[] {
+            worldName, (System.currentTimeMillis() - start)
+        });
     }
 
     public void loadUniversalRecord() {
@@ -1042,7 +1044,7 @@ public class BlockDataController extends ADataController {
             return;
         }
 
-    // Build query conditions for universal data key-value storage
+        // Build query conditions for universal data key-value storage
         var key = new RecordKey(DataScope.UNIVERSAL_DATA);
         key.addCondition(FieldKey.UNIVERSAL_UUID, uniData.getKey());
         key.addField(FieldKey.DATA_KEY);
@@ -1156,6 +1158,112 @@ public class BlockDataController extends ADataController {
 
     public void getChunkDataAsync(Chunk chunk, IAsyncReadCallback<SlimefunChunkData> callback) {
         scheduleReadTask(() -> invokeCallback(callback, getChunkData(chunk)));
+    }
+
+    /** Loads the records needed by an island operation before its main-thread snapshot or removal. */
+    public CompletableFuture<Map<Location, ASlimefunDataContainer>> readIslandChunk(
+            Chunk chunk, int minX, int maxX, int minZ, int maxZ) {
+        checkDestroy();
+        var cached = getChunkDataCache(chunk, true);
+        return CompletableFuture.supplyAsync(() -> {
+            var result = new HashMap<Location, ASlimefunDataContainer>();
+            var regularBlocks = new HashSet<>(cached.getAllBlockData());
+            // Read storage directly because a freshly loaded chunk may not have a
+            // populated cache. Some records also deliberately stay out of the cache.
+            var request = new RecordKey(DataScope.BLOCK_RECORD);
+            request.addField(FieldKey.LOCATION);
+            request.addField(FieldKey.SLIMEFUN_ID);
+            request.addCondition(FieldKey.CHUNK, LocationUtils.getChunkKey(chunk));
+            for (var stored : getData(request)) {
+                var location = LocationUtils.toLocation(stored.get(FieldKey.LOCATION));
+                String key = stored.get(FieldKey.LOCATION);
+                if (!cached.hasBlockCache(key) && insideIsland(location, minX, maxX, minZ, maxZ)) {
+                    regularBlocks.add(new SlimefunBlockData(location, stored.get(FieldKey.SLIMEFUN_ID)));
+                }
+            }
+            for (SlimefunBlockData block : regularBlocks) {
+                var location = block.getLocation();
+                if (!insideIsland(location, minX, maxX, minZ, maxZ)) {
+                    continue;
+                }
+                loadBlockData(block);
+                if (block.isDataLoaded()) {
+                    result.put(location, block);
+                }
+            }
+            for (SlimefunUniversalBlockData block : getIslandUniversalBlocks(chunk.getWorld())) {
+                var location = block.getLastPresent().toLocation();
+                if ((location.getBlockX() >> 4) == chunk.getX() && (location.getBlockZ() >> 4) == chunk.getZ()
+                        && insideIsland(location, minX, maxX, minZ, maxZ)) {
+                    result.putIfAbsent(location, block);
+                }
+            }
+            return result;
+        }, readExecutor);
+    }
+
+    public List<SlimefunUniversalBlockData> getIslandUniversalBlocks(World world) {
+        var result = new ArrayList<SlimefunUniversalBlockData>();
+        for (var data : loadedUniversalData.values()) {
+            if (data instanceof SlimefunUniversalBlockData block && block.isDataLoaded()
+                    && block.getLastPresent() != null && block.getLastPresent().getWorld().equals(world)) {
+                result.add(block);
+            }
+        }
+        return result;
+    }
+
+    private static boolean insideIsland(Location loc, int minX, int maxX, int minZ, int maxZ) {
+        return loc.getBlockX() >= minX && loc.getBlockX() <= maxX
+                && loc.getBlockZ() >= minZ && loc.getBlockZ() <= maxZ;
+    }
+
+    /**
+     * Removes the cache entry immediately and queues a tracked deletion using the same scope as
+     * ordinary writes, so a preceding write cannot recreate the row after this future completes.
+     */
+    public CompletableFuture<Void> clearIslandBlock(Location location, ASlimefunDataContainer data) {
+        var removed = new CompletableFuture<Void>();
+        data.setPendingRemove(true);
+        removeBlock(location);
+        ScopeKey scope;
+        RecordKey record;
+        if (data instanceof SlimefunUniversalBlockData universal) {
+            scope = new UUIDKey(DataScope.NONE, universal.getUUID());
+            record = new RecordKey(DataScope.UNIVERSAL_RECORD);
+            record.addCondition(FieldKey.UNIVERSAL_UUID, universal.getKey());
+        } else {
+            scope = new LocationKey(DataScope.NONE, location);
+            record = new RecordKey(DataScope.BLOCK_RECORD);
+            record.addCondition(FieldKey.LOCATION, data.getKey());
+        }
+        scheduleWriteTask(scope, record, () -> {
+            try {
+                deleteData(record);
+                removed.complete(null);
+            } catch (RuntimeException ex) {
+                removed.completeExceptionally(ex);
+            }
+        }, true);
+        return removed;
+    }
+
+    public CompletableFuture<Void> clearIslandWorldRecords(World world) {
+        checkDestroy();
+        return CompletableFuture.runAsync(() -> {
+            var prefix = world.getName() + ";";
+            var keys = new HashSet<String>();
+            for (var scope : List.of(DataScope.BLOCK_RECORD, DataScope.CHUNK_DATA)) {
+                var request = new RecordKey(scope);
+                request.addField(FieldKey.CHUNK);
+                request.addCondition(FieldKey.CHUNK, prefix + "%");
+                getData(request, true).stream().map(data -> data.get(FieldKey.CHUNK))
+                        .filter(key -> key.startsWith(prefix)).forEach(keys::add);
+            }
+            // Delete exact chunk keys. SQL LIKE treats underscores in a world name as wildcards.
+            keys.forEach(this::deleteChunkAndBlockDataDirectly);
+            loadedChunk.keySet().removeIf(key -> key.startsWith(prefix));
+        }, writeExecutor);
     }
 
     public void saveAllBlockInventories() {

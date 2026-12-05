@@ -5,8 +5,13 @@ import io.github.thebusybiscuit.slimefun4.api.items.ItemSetting;
 import io.github.thebusybiscuit.slimefun4.api.items.ItemState;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.api.researches.Research;
+import io.github.thebusybiscuit.slimefun4.core.attributes.NotConfigurable;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import javax.annotation.Nonnull;
@@ -32,12 +37,16 @@ public class SlimefunConfigManager {
     /**
      * Hold item config named "Items.yml"
      */
+    @Getter
     private final Config itemsConfig;
 
     /**
      * Hold research config named "Researches.yml"
      */
+    @Getter
     private final Config researchesConfig;
+    private final Map<NamespacedKey, Research> knownResearches = new LinkedHashMap<>();
+    private final Set<SlimefunItem> itemsDisabledByReload = new HashSet<>();
 
     private boolean automaticallyLoadItems;
     private boolean enableResearches;
@@ -102,32 +111,16 @@ public class SlimefunConfigManager {
     }
 
     public boolean load(boolean reload) {
-        boolean isSuccessful = true;
+        if (reload) {
+            return reloadMain(false) & reloadResearches() & reloadItems() & Slimefun.getPermissionsService().reload();
+        }
 
         try {
             pluginConfig.reload();
             itemsConfig.reload();
             researchesConfig.reload();
-
-            researchesConfig.setDefaultValue("enable-researching", true);
-            enableResearches = researchesConfig.getBoolean("enable-researching");
-            freeCreativeResearches = pluginConfig.getBoolean("researches.free-in-creative-mode");
-            researchFireworks = pluginConfig.getBoolean("researches.enable-fireworks");
-            disableLearningAnimation = pluginConfig.getBoolean("researches.disable-learning-animation");
-            logDuplicateBlockEntries = pluginConfig.getBoolean("options.log-duplicate-block-entries");
-            talismanActionBarMessages = pluginConfig.getBoolean("talismans.use-actionbar");
-            useMoneyUnlock = pluginConfig.getBoolean("researches.use-money-unlock");
-            showVanillaRecipes = pluginConfig.getBoolean("guide.show-vanilla-recipes");
-            showHiddenItemGroupsInSearch = pluginConfig.getBoolean("guide.show-hidden-item-groups-in-search");
-            autoUpdate = pluginConfig.getBoolean("options.auto-update");
-            bypassEnvironmentCheck = pluginConfig.getBoolean("options.bypass-environment-check");
-            bypassItemLengthCheck = pluginConfig.getBoolean("options.bypass-item-length-check");
-
-            pluginConfig.setDefaultValue("researches.currency-cost-convert-rate", 25.0);
-            researchCurrencyCostConvertRate = pluginConfig.getDouble("researches.currency-cost-convert-rate");
-
-            pluginConfig.setDefaultValue("researches.auto-convert", false);
-            researchAutoConvert = pluginConfig.getBoolean("researches.auto-convert");
+            applyMain();
+            readResearchSwitch();
         } catch (Exception x) {
             plugin.getLogger()
                     .log(
@@ -135,30 +128,73 @@ public class SlimefunConfigManager {
                             x,
                             () -> "An Exception was caught while (re)loading the config files for Slimefun v"
                                     + plugin.getDescription().getVersion());
-            isSuccessful = false;
+            return false;
         }
 
-        if (!reload) {
-            return true;
-        }
+        return true;
+    }
 
-        var researchSnapshot = new ArrayList<>(Slimefun.getRegistry().getResearches());
+    public boolean reloadMain(boolean applyResearchCosts) {
+        if (!ReloadableYaml.reload(plugin, pluginConfig)) return false;
+        applyMain();
+        return !applyResearchCosts || applyResearches();
+    }
+
+    public boolean reloadResearches() {
+        if (!ReloadableYaml.reload(plugin, researchesConfig)) return false;
+        readResearchSwitch();
+        return applyResearches();
+    }
+
+    public void trackResearch(Research research) {
+        knownResearches.put(research.getKey(), research);
+    }
+
+    private void applyMain() {
+        freeCreativeResearches = pluginConfig.getBoolean("researches.free-in-creative-mode");
+        researchFireworks = pluginConfig.getBoolean("researches.enable-fireworks");
+        disableLearningAnimation = pluginConfig.getBoolean("researches.disable-learning-animation");
+        logDuplicateBlockEntries = pluginConfig.getBoolean("options.log-duplicate-block-entries");
+        talismanActionBarMessages = pluginConfig.getBoolean("talismans.use-actionbar");
+        useMoneyUnlock = pluginConfig.getBoolean("researches.use-money-unlock");
+        showVanillaRecipes = pluginConfig.getBoolean("guide.show-vanilla-recipes");
+        showHiddenItemGroupsInSearch = pluginConfig.getBoolean("guide.show-hidden-item-groups-in-search");
+        autoUpdate = pluginConfig.getBoolean("options.auto-update");
+        bypassEnvironmentCheck = pluginConfig.getBoolean("options.bypass-environment-check");
+        bypassItemLengthCheck = pluginConfig.getBoolean("options.bypass-item-length-check");
+
+        pluginConfig.setDefaultValue("researches.currency-cost-convert-rate", 25.0);
+        researchCurrencyCostConvertRate = pluginConfig.getDouble("researches.currency-cost-convert-rate");
+        pluginConfig.setDefaultValue("researches.auto-convert", false);
+        researchAutoConvert = pluginConfig.getBoolean("researches.auto-convert");
+    }
+
+    private void readResearchSwitch() {
+        researchesConfig.setDefaultValue("enable-researching", true);
+        enableResearches = researchesConfig.getBoolean("enable-researching");
+    }
+
+    private boolean applyResearches() {
+        boolean isSuccessful = true;
+        var researchSnapshot = new ArrayList<>(knownResearches.values());
 
         // Reload Research costs
         for (Research research : researchSnapshot) {
             try {
                 NamespacedKey key = research.getKey();
-                int cost = researchesConfig.getInt(key.getNamespace() + '.' + key.getKey() + ".cost");
+                String path = key.getNamespace() + '.' + key.getKey();
+                var config = researchesConfig.getConfiguration();
+                int cost = config.getInt(path + ".cost", research.getLevelCost());
                 research.setLevelCost(cost);
 
                 if (researchAutoConvert) {
                     research.setCurrencyCost(researchCurrencyCostConvertRate * cost);
                 } else {
                     research.setCurrencyCost(
-                            researchesConfig.getDouble(key.getNamespace() + '.' + key.getKey() + ".currency-cost"));
+                            config.getDouble(path + ".currency-cost", research.getCurrencyCost()));
                 }
 
-                var status = researchesConfig.getBoolean(key.getNamespace() + '.' + key.getKey() + ".enabled");
+                boolean status = config.getBoolean(path + ".enabled", research.isEnabled());
 
                 if (research.isEnabled() != status) {
                     if (status) {
@@ -177,37 +213,50 @@ public class SlimefunConfigManager {
                 isSuccessful = false;
             }
         }
+        return isSuccessful;
+    }
 
-        var enabledItemSnapshot = new ArrayList<>(Slimefun.getRegistry().getAllSlimefunItems());
+    public boolean reloadItems() {
+        if (!ReloadableYaml.reload(plugin, itemsConfig)) return false;
 
-        for (SlimefunItem item : enabledItemSnapshot) {
-            var newState = itemsConfig.getBoolean(item.getId() + ".enabled") ? ItemState.ENABLED : ItemState.DISABLED;
+        boolean isSuccessful = true;
+        var itemSnapshot = new ArrayList<>(Slimefun.getRegistry().getAllSlimefunItems());
+        var config = itemsConfig.getConfiguration();
 
-            if (item.getState() != newState) {
-                switch (newState) {
-                    case ENABLED -> item.enable();
-                    case DISABLED -> {
-                        item.disable();
-                        continue;
-                    }
+        for (SlimefunItem item : itemSnapshot) {
+            if (item instanceof NotConfigurable || (item.getState() != ItemState.ENABLED
+                    && item.getState() != ItemState.DISABLED)) {
+                continue;
+            }
+
+            boolean enabled = config.getBoolean(item.getId() + ".enabled", item.getState() == ItemState.ENABLED);
+            if (item.getBlockTicker() != null && !pluginConfig.getBoolean("URID.enable-tickers")) {
+                enabled = false;
+            }
+            if (!enabled) {
+                if (item.getState() == ItemState.ENABLED) {
+                    item.disable();
+                    itemsDisabledByReload.add(item);
                 }
+                continue;
+            }
+            if (item.getState() == ItemState.DISABLED) {
+                if (!itemsDisabledByReload.remove(item)) {
+                    plugin.getLogger().warning("Per abilitare " + item.getId() + " è necessario riavviare il server.");
+                    isSuccessful = false;
+                    continue;
+                }
+                item.enable();
             }
 
             // Reload Item Settings
             try {
+                item.reloadConfiguration(config);
                 for (ItemSetting<?> setting : item.getItemSettings()) {
                     setting.reload();
                 }
             } catch (Exception x) {
                 item.error("Something went wrong while updating the settings for this item!", x);
-                isSuccessful = false;
-            }
-
-            // Reload permissions
-            try {
-                Slimefun.getPermissionsService().update(item, false);
-            } catch (Exception x) {
-                item.error("Something went wrong while updating the permission node for this item!", x);
                 isSuccessful = false;
             }
         }

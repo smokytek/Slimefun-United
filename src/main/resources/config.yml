@@ -41,6 +41,8 @@ options:
   bypass-environment-check: false
   bypass-item-length-check: false
   max-gps-waypoints: 21
+  # ItemsAdder item displayed on placed programmable androids. Use an empty string to disable it.
+  android-visual-item: 'cosmetici:orbit_helmet_orbit_water'
 
 guide:
   # Show vanilla item recipes in the guide

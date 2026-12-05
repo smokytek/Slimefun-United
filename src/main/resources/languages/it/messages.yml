@@ -9,6 +9,15 @@ commands:
   search: Cerca nella tua Guida il termine dato
   open_guide: Apre la guida della Slimefun senza usare il libro guida
   stats: Mostra alcune delle statistiche di un Player
+  models: Controlla e ricarica gli abbinamenti dei modelli piazzati
+  reload:
+    description: Ricarica un file o tutte le configurazioni ricaricabili
+    usage: '&eUsa /sf reload per tutti i file oppure /sf reload <file> per un singolo file.'
+    files-success: '&aFile ricaricati &f{files}'
+    files-failed: '&cRicaricamento fallito per &f{files}&c. Controlla la console.'
+    unknown-file: '&cFile di configurazione sconosciuto &f{files}'
+    available-files: '&eFile ricaricabili &f{files}'
+    restart-required: '&ePer applicare le modifiche a &f{files}&e riavvia il server.'
   research:
     description: Sblocca o Resetta le ricerche per un player
     reset: '&cHai resettato la conoscenza di %player%'
@@ -111,6 +120,7 @@ messages:
   only-players: '&4Questo comando è solo per i players'
   unknown-player: '&4Player Sconosciuto: &c%player%'
   no-permission: '&4Non hai i permessi necessari per farlo'
+  furniture-placement-failed: '&cImpossibile piazzare questo oggetto qui. Prova in un altro punto.'
   usage: '&4Utilizzo: &c%usage%'
   not-online: '&4%player% &cnon è online!'
   invalid-item: '&4%item% &cnon è un oggetto valido!'

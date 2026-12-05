@@ -134,6 +134,8 @@ public class IntegrationsManager {
         try {
             // Load Protection plugin integrations
             protectionManager = new ProtectionManager(plugin);
+            protectionManager.registerModule(
+                    Bukkit.getPluginManager(), "OneBlockCore", OneBlockCoreProtectionModule::new);
         } catch (Exception | LinkageError x) {
             Slimefun.logger()
                     .log(

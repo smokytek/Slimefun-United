@@ -5,11 +5,12 @@ import io.github.bakedlibs.dough.data.persistent.PersistentDataAPI;
 import io.github.thebusybiscuit.slimefun4.core.guide.SlimefunGuide;
 import io.github.thebusybiscuit.slimefun4.core.guide.SlimefunGuideImplementation;
 import io.github.thebusybiscuit.slimefun4.core.guide.SlimefunGuideMode;
+import io.github.thebusybiscuit.slimefun4.core.services.ItalianTextFiles;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
-import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
 import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -24,23 +25,43 @@ import org.bukkit.inventory.meta.ItemMeta;
  */
 public class SlimefunGuideItem extends ItemStack {
 
+    public static final String CONFIG_PATH = "translations/it/slimefun/guide.yml";
+
     public SlimefunGuideItem(@Nonnull SlimefunGuideImplementation implementation, @Nonnull String name) {
+        this(implementation, name, defaultLore(implementation.getMode()));
+    }
+
+    public static SlimefunGuideItem localized(SlimefunGuideImplementation implementation, String fallbackName) {
+        return localized(implementation, fallbackName, ItalianTextFiles.load(Slimefun.instance(), CONFIG_PATH));
+    }
+
+    public static SlimefunGuideItem localized(
+            SlimefunGuideImplementation implementation, String fallbackName, ConfigurationSection config) {
+        String path = "guides." + implementation.getMode().name();
+        String name = config.getString(path + ".name", fallbackName);
+        List<String> lore = config.isList(path + ".lore")
+                ? config.getStringList(path + ".lore")
+                : defaultLore(implementation.getMode());
+        return new SlimefunGuideItem(implementation, name, lore);
+    }
+
+    private SlimefunGuideItem(SlimefunGuideImplementation implementation, String name, List<String> lore) {
         super(Material.ENCHANTED_BOOK);
 
         ItemMeta meta = getItemMeta();
         meta.setDisplayName(ChatColors.color(name));
+        meta.lore(lore.stream().map(ItalianTextFiles::legacyText).toList());
 
-        List<String> lore = new ArrayList<>();
-        SlimefunGuideMode type = implementation.getMode();
-        lore.add(type == SlimefunGuideMode.CHEAT_MODE ? ChatColors.color("&4&lAdmin-Only") : "");
-        lore.add(ChatColors.color("&eRight-Click &8\u21E8 &7Browse Items"));
-        lore.add(ChatColors.color("&eShift + Right-Click &8\u21E8 &7Open Settings / About"));
-
-        meta.setLore(lore);
-
-        PersistentDataAPI.setString(meta, Slimefun.getRegistry().getGuideDataKey(), type.name());
+        PersistentDataAPI.setString(meta, Slimefun.getRegistry().getGuideDataKey(), implementation.getMode().name());
         Slimefun.getItemTextureService().setTexture(meta, "SLIMEFUN_GUIDE");
 
         setItemMeta(meta);
+    }
+
+    private static List<String> defaultLore(SlimefunGuideMode mode) {
+        return List.of(
+                mode == SlimefunGuideMode.CHEAT_MODE ? "&4&lSolo amministratori" : "",
+                "&eClic destro &8\u21E8 &7Sfoglia gli oggetti",
+                "&eShift + Clic destro &8\u21E8 &7Apri impostazioni / informazioni");
     }
 }

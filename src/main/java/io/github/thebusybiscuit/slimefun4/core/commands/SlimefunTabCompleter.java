@@ -1,5 +1,10 @@
 package io.github.thebusybiscuit.slimefun4.core.commands;
 
+import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
+import io.github.thebusybiscuit.slimefun4.api.researches.Research;
+import io.github.thebusybiscuit.slimefun4.core.commands.subcommands.ReloadCommand;
+import io.github.thebusybiscuit.slimefun4.core.debug.TestCase;
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -7,20 +12,13 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.generator.WorldInfo;
-
-import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
-import io.github.thebusybiscuit.slimefun4.api.researches.Research;
-import io.github.thebusybiscuit.slimefun4.core.debug.TestCase;
-import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 
 class SlimefunTabCompleter implements TabCompleter {
 
@@ -46,6 +44,16 @@ class SlimefunTabCompleter implements TabCompleter {
                         .map(SlimefunItem::getId)
                         .collect(Collectors.toList());
                 return createReturnList(list, args[1]);
+            } else if (args[0].equalsIgnoreCase("reload")) {
+                return createReturnList(ReloadCommand.getSuggestions(command.getPlugin(), sender), args[1]);
+            } else if (args[0].equalsIgnoreCase("models")) {
+                if (!sender.hasPermission("slimefun.command.models")) {
+                    return List.of();
+                }
+                List<String> list = getSlimefunItems();
+                list.addFirst("reload");
+                list.addFirst("list");
+                return createReturnList(list, args[1]);
             } else if (args[0].equalsIgnoreCase("cleardata")) {
                 List<String> list = new ArrayList<>(
                         Bukkit.getWorlds().stream().map(WorldInfo::getName).toList());
@@ -56,7 +64,9 @@ class SlimefunTabCompleter implements TabCompleter {
                 return null;
             }
         } else if (args.length == 3) {
-            if (args[0].equalsIgnoreCase("give")) {
+            if (args[0].equalsIgnoreCase("reload")) {
+                return List.of();
+            } else if (args[0].equalsIgnoreCase("give")) {
                 return createReturnList(getSlimefunItems(), args[2]);
             } else if (args[0].equalsIgnoreCase("research")) {
                 List<Research> researches = Slimefun.getRegistry().getResearches();

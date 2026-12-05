@@ -1,12 +1,10 @@
 package io.github.thebusybiscuit.slimefun4.api;
 
-import javax.annotation.Nonnull;
-
-import org.apache.commons.lang.Validate;
-import org.bukkit.Server;
-
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.papermc.lib.PaperLib;
+import javax.annotation.Nonnull;
+import org.apache.commons.lang.Validate;
+import org.bukkit.Server;
 
 /**
  * TODO: Clean up this method
@@ -57,11 +55,16 @@ public enum MinecraftVersion {
      */
     MINECRAFT_1_20_5(20, 5, "1.20.5+"),
 
-     /**
+    /**
      * This constant represents Minecraft (Java Edition) Version 1.21
      * ("Tricky Trials")
      */
     MINECRAFT_1_21(21, "1.21.x"),
+
+    /**
+     * Minecraft (Java Edition) 26.2.
+     */
+    MINECRAFT_26_2(26, 2, "26.2"),
 
     /**
      * This constant represents an exceptional state in which we were unable
@@ -196,8 +199,8 @@ public enum MinecraftVersion {
      */
     public boolean isMinecraftVersion(int minecraftVersion, int patchVersion) {
         return !isVirtual()
-            && this.majorVersion == minecraftVersion
-            && (this.minorVersion == -1 || this.minorVersion <= patchVersion)
+                && this.majorVersion == minecraftVersion
+                && (this.minorVersion == -1 || this.minorVersion <= patchVersion)
                 && (this.maxMinorVersion == -1 || patchVersion <= this.maxMinorVersion);
     }
 

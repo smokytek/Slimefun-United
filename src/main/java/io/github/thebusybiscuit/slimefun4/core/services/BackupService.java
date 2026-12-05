@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.Level;
@@ -50,16 +51,6 @@ public class BackupService implements Runnable {
         }
         // Make sure that the directory exists.
         if (directory.exists()) {
-            List<File> backups = Arrays.asList(directory.listFiles());
-
-            if (backups.size() > MAX_BACKUPS) {
-                try {
-                    purgeBackups(backups);
-                } catch (IOException e) {
-                    Slimefun.logger().log(Level.WARNING, "Unable to delete old backup file", e);
-                }
-            }
-
             File file = new File(directory, format.format(LocalDateTime.now()) + ".zip");
 
             if (!file.exists()) {
@@ -81,6 +72,14 @@ public class BackupService implements Runnable {
                                     () -> "An Exception occurred while creating a backup for Slimefun "
                                             + Slimefun.getVersion());
                 }
+            }
+
+            File[] listedFiles = directory.listFiles();
+            List<File> backups = listedFiles == null ? List.of() : Arrays.asList(listedFiles);
+            try {
+                purgeBackups(backups);
+            } catch (IOException e) {
+                Slimefun.logger().log(Level.WARNING, "Unable to delete old backup file", e);
             }
         }
     }
@@ -129,20 +128,19 @@ public class BackupService implements Runnable {
      *             An {@link IOException} is thrown if a {@link File} could not be deleted
      */
     private void purgeBackups(@Nonnull List<File> backups) throws IOException {
-        var matchedBackup = backups.stream()
-                .filter(f -> f.getName().matches("^\\d{4}-\\d{2}-\\d{2}-\\d{2}-\\d{2}$"))
-                .sorted((a, b) -> {
-                    LocalDateTime time1 = LocalDateTime.parse(
-                            a.getName().substring(0, a.getName().length() - 4), format);
-                    LocalDateTime time2 = LocalDateTime.parse(
-                            b.getName().substring(0, b.getName().length() - 4), format);
-
-                    return time2.compareTo(time1);
-                })
+        List<File> matchedBackups = backups.stream()
+                .filter(File::isFile)
+                .filter(file -> file.getName().matches("^\\d{4}-\\d{2}-\\d{2}-\\d{2}-\\d{2}\\.zip$"))
+                .sorted(Comparator.comparing(this::backupTime).reversed())
                 .toList();
 
-        for (int i = matchedBackup.size() - MAX_BACKUPS; i > 0; i--) {
-            Files.delete(matchedBackup.get(i).toPath());
+        for (int i = MAX_BACKUPS; i < matchedBackups.size(); i++) {
+            Files.delete(matchedBackups.get(i).toPath());
         }
+    }
+
+    private LocalDateTime backupTime(File backup) {
+        String name = backup.getName();
+        return LocalDateTime.parse(name.substring(0, name.length() - 4), format);
     }
 }

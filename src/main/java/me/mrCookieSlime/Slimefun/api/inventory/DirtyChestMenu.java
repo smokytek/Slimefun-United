@@ -124,7 +124,7 @@ public class DirtyChestMenu extends ChestMenu {
      * @return {@link ItemStack} with any items that did not fit into the inventory
      * or null when everything had fit
      */
-    @Nullable public ItemStack pushItem(ItemStack item, int... slots) {
+    @Nullable public synchronized ItemStack pushItem(ItemStack item, int... slots) {
         if (item == null || item.getType() == Material.AIR) {
             throw new IllegalArgumentException("Cannot push null or AIR");
         }
@@ -192,7 +192,7 @@ public class DirtyChestMenu extends ChestMenu {
         consumeItem(slot, amount, false);
     }
 
-    public void consumeItem(int slot, int amount, boolean replaceConsumables) {
+    public synchronized void consumeItem(int slot, int amount, boolean replaceConsumables) {
         if (locked()) {
             throw new IllegalStateException("Cannot consume item when menu is locked");
         }
@@ -206,7 +206,7 @@ public class DirtyChestMenu extends ChestMenu {
         replaceExistingItem(slot, item, true);
     }
 
-    public void replaceExistingItem(int slot, ItemStack item, boolean event) {
+    public synchronized void replaceExistingItem(int slot, ItemStack item, boolean event) {
         if (event) {
             ItemStack previous = getItemInSlot(slot);
             item = preset.onItemStackChange(this, slot, previous, item);

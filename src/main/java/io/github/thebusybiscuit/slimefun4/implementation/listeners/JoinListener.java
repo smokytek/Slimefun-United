@@ -9,7 +9,9 @@ import io.github.thebusybiscuit.slimefun4.implementation.tasks.armor.RadiationTa
 import javax.annotation.Nonnull;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -28,6 +30,7 @@ public class JoinListener implements Listener {
     @EventHandler
     public void onJoin(@Nonnull PlayerJoinEvent e) {
         final var p = e.getPlayer();
+        Slimefun.getItemTextureService().refreshItemModels(p.getInventory());
 
         PlayerProfile.get(p, playerProfile -> {
             final ItemStack[] armorContents = p.getInventory().getArmorContents();
@@ -41,5 +44,10 @@ public class JoinListener implements Listener {
                 }
             }
         });
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHeldItemChange(@Nonnull PlayerItemHeldEvent event) {
+        Slimefun.getItemTextureService().refreshItemModel(event.getPlayer().getInventory(), event.getNewSlot());
     }
 }

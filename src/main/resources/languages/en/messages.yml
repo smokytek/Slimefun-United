@@ -1,4 +1,5 @@
 commands:
+  models: Inspect and reload placed model mappings
   help: Displays this help screen
   cheat: Allows you to cheat items
   give: Give somebody some Slimefun items
@@ -36,7 +37,13 @@ commands:
     disabled: '&7Disabled debug mode.'
   debug_fish: Get a funny fish, which you can use to get some debug information
   reload:
-    description: Reload config file
+    description: Reload one file or all reloadable configurations
+    usage: '&eUse /sf reload for all files or /sf reload <file> for a single file.'
+    files-success: '&aReloaded &f{files}'
+    files-failed: '&cFailed to reload &f{files}&c. Check the console for details.'
+    unknown-file: '&cUnknown configuration file &f{files}'
+    available-files: '&eReloadable files &f{files}'
+    restart-required: '&eRestart the server to apply changes to &f{files}&e.'
     reload-success: '&aReloaded config file successfully.'
     reload-failed: >-
       &cReload config failed, you may need to restart the server to apply the changes.
@@ -196,6 +203,7 @@ messages:
   only-players: '&4This command is only for players'
   unknown-player: '&4Unknown player: &c%player%'
   no-permission: '&4You do not have the required permission to do this'
+  furniture-placement-failed: '&cThis item cannot be placed here. Try another location.'
   usage: '&4Usage: &c%usage%'
   not-online: '&4%player% &cis not online!'
   invalid-item: '&4%item% &cis not a valid Item!'

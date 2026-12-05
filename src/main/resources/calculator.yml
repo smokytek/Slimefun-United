@@ -1,0 +1,31 @@
+enabled: true
+
+# Protezione contro ricette cicliche o alberi creati in modo errato dagli addon.
+max-recursion-depth: 64
+
+# Questi tipi descrivono un metodo di ottenimento, non un vero craft. Gli oggetti
+# corrispondenti vengono quindi mostrati come materie prime Slimefun di base.
+non-crafting-recipe-types:
+  - slimefun:null
+  - slimefun:mob_drop
+  - slimefun:barter_drop
+  - slimefun:gold_pan
+  - slimefun:geo_miner
+  - slimefun:interact
+
+messages:
+  usage: '<yellow>Utilizzo:</yellow> <white>/sfc calc &lt;item&gt;</white>'
+  disabled: '<red>Il calcolatore Slimefun è momentaneamente disabilitato.</red>'
+  no-permission: '<red>Non hai il permesso di utilizzare il calcolatore Slimefun.</red>'
+  unknown-item: '<red>Oggetto Slimefun non trovato:</red> <white>{query}</white>'
+  header: '<gradient:#52D6FF:#77E3A1><bold>SLIMEFUN CALCULATOR</bold></gradient>'
+  target: '<gray>Oggetto:</gray> <white>{item}</white> <dark_gray>[{id}]</dark_gray>'
+  recipe-type: '<gray>Stazione:</gray> <aqua>{recipe_type}</aqua>'
+  output-batch: '<gray>Risultato del craft:</gray> <white>{amount}× {item}</white>'
+  materials-title: '<gold><bold>Materie prime base necessarie</bold></gold>'
+  material: '<dark_gray>•</dark_gray> <yellow>{amount}×</yellow> <white>{material}</white>{source}'
+  slimefun-source: ' <dark_gray>[Slimefun: {id}]</dark_gray>'
+  empty: '<gray>Non sono state trovate materie prime per questo oggetto.</gray>'
+  warning: '<yellow>Nota:</yellow> <gray>{warning}</gray>'
+  cycle-warning: 'rilevata una ricetta ciclica; il componente {item} è stato mantenuto come materia prima.'
+  depth-warning: 'raggiunta la profondità massima; il componente {item} è stato mantenuto come materia prima.'
