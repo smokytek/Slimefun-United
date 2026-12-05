@@ -1,16 +1,16 @@
-# Slimefun United Italiano
+# Slimefun United per server italiani
 
-Fork con l'italiano impostato come lingua predefinita e la traduzione italiana
-per tutti gli oggetti Slimefun, inclusi nomi e descrizioni. Non richiede
-SlimefunTranslation o altri plugin esterni. Al primo avvio crea i file YAML
-modificabili in `plugins/Slimefun/translations/it/slimefun/`: cambia `name` o
-`lore` e riavvia il server. Gli ID restano invariati e il selettore multilingua
-integrato resta disponibile per i messaggi.
+Fork di [Slimefun United](https://github.com/Slimefun-United/Slimefun-United),
+distribuita con la licenza GNU GPL v3.0 del progetto originale. La cronologia
+Git conserva i commit originali. Questa versione usa l'italiano per la guida,
+i messaggi e gli oggetti, e integra funzioni per l'infrastruttura del server.
 
-Progetto originale: https://github.com/Slimefun-United/Slimefun-United
+La documentazione delle modifiche rispetto al progetto originale, dei comandi,
+delle configurazioni e delle dipendenze si trova in [MODIFICHE_FORK.md](MODIFICHE_FORK.md).
 
-Modifica italiana preparata il 23 agosto 2026 e distribuita secondo la GNU GPL
-v3.0 del progetto originale.
+**Compatibilità di questa build:** Paper 26.2, Java 25. Alcune integrazioni
+richiedono plugin aggiuntivi, indicati nel documento delle modifiche. Le
+informazioni originali riportate qui sotto si riferiscono al progetto di partenza.
 
 ## Informazioni originali
 
