@@ -1,6 +1,6 @@
 # Modifiche della fork
 
-Questo documento descrive le differenze funzionali della build `4.10-26.2-ITALIANO-1.1.29`
+Questo documento descrive le differenze funzionali della build `4.10-26.2-1.1.30`
 rispetto al branch `dev` di [Slimefun United](https://github.com/Slimefun-United/Slimefun-United).
 La cronologia originale e i sei commit iniziali della traduzione sono conservati.
 Le modifiche successive sono registrate nei commit di questo repository.
